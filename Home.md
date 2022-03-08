@@ -1,5 +1,3 @@
-
-https://github.com/vvandenschrieck/template-wiki-admin-II.wiki.git
 * [Schéma WoodyToys](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Sch%C3%A9ma-WoodyToys)
 # Service A
 * [Analyse service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Analyse-service-A)
