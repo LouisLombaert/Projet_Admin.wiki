@@ -3,7 +3,7 @@
 * [Analyse service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Analyse-service-A)
 * [Etat des configurations du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Etat-des-configurations-du-service-A)
 * [Documentation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation-du-service-A)
-* [Sécurisation du service A](Sécurisation du service A)
+* [Sécurisation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/S%C3%A9curisation-du-service-A)
 
 # Service B
 * [Analyse service B]
