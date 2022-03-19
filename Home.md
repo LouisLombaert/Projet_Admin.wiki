@@ -1,5 +1,5 @@
 * [Schéma WoodyToys](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Sch%C3%A9ma-WoodyToys)
-# Service A
+# Service DNS public
 * [Analyse service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Analyse-service-A)
 * [Etat des configurations du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Etat-des-configurations-du-service-A)
 * [Documentation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation-du-service-A)
