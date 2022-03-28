@@ -35,9 +35,9 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
   - Les fichiers partagés se trouvent dans /ver/www/html/vitrineWoody
 
 * Site B2B : 
- - url : b2b.woodytoys.be
- - Ecoute les requêtes HTTP
- - Configurer pour supporter le PHP
- - Les fichiers partagés se trouvent dans /ver/www/html/b2b
+  - url : b2b.woodytoys.be
+  - Ecoute les requêtes HTTP
+  - Configurer pour supporter le PHP
+  - Les fichiers partagés se trouvent dans /ver/www/html/b2b
 
 * Site interne ?
