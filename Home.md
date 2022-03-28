@@ -6,8 +6,8 @@
 * [Documentation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation-du-service-A)
 * [Sécurisation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/S%C3%A9curisation-du-service-A)
 
-# Service B
-* [Analyse service B]
+# Service Web
+* [Analyse service Web](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-WEB)
 * [Etat des configurations du service B]
 * [Documentation du service B]
 * [Sécurisation du service B]
