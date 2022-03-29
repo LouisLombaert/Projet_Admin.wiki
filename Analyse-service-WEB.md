@@ -3,7 +3,7 @@
 * On doit fournir un service web qui contient 3 sites fournis par l'entreprise : 
    - un site vitrine statique en HTML/CSS qui a pour URL "www.woodytoys.be"
    - un site de vente réservée aux revendeurs en PHP, avec une base de données MySQL et dont l'URL est "b2b.woodytoys.be"
-   - ? un site interne ?
+   - un site interne ?
 
 # Identification et comparaison des solutions possibles
 
@@ -30,12 +30,12 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 # Eléments de configuration
 
 * Site vitrine : 
-  - URL : www.woodytoys.be
+  - URL : www.m1-4.ephec-ti.be (représente www.woodytoys.be)
   - Ecoute les requêtes HTTP
   - Les fichiers partagés se trouvent dans /ver/www/html/vitrineWoody
 
 * Site B2B : 
-  - URL : b2b.woodytoys.be
+  - URL : b2b.m1-4.ephec-ti.be (représente b2b.woodytoys.be)
   - Ecoute les requêtes HTTP
   - Configurer pour supporter le PHP
   - Les fichiers partagés se trouvent dans /ver/www/html/b2b
