@@ -14,13 +14,13 @@ coté serveur: voidIP, Mail, B2B, vitrine, SOA externe, Résolveur, SOA interne,
 
 Les différents groupes de l'entreprises sont séparées en Vlan (direction, compta, commerciaux, hangar et atelier).
 
+Des switchlayer 2 (5) séparent les différents éléments selon les Vlan auxquels ils appartiennent.
+
 Les services DNS externes, mail, voidIP, B2B et vitrine sont accessible de l'extérieur et sont donc mis dans la DMZ.
 
 Les services DNS internes et résolveurs se limitent à l'entreprise, ce qui explique pourquoi ils sont dans la Trusted Zone.
 
 La DB MySQL n'est pas en contact direct avec l'extérieur donc est hors de la DMZ et dans la Trusted Zone.
-
-Des switchlayer 2 (5) séparent les différents éléments selon les Vlan auxquels ils appartiennent.
 
 # choix des ports
 
