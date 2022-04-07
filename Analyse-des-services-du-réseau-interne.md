@@ -1,5 +1,7 @@
 # Différents éléments du réseau
 
+## éléments existants 
+
 direction: 1 PC fixe, 1 téléphone fixe, 1 téléphone mobile, 1 PC mobile
 
 la compta (x2): 1 téléphone fixe, 1 PC fixe
@@ -9,6 +11,10 @@ atelier: 1 téléphone fixe, 1 PC fixe
 hangar: 1 téléphone fixe, 1 PC fixe
 
 coté serveur: voidIP, Mail, B2B, vitrine, SOA externe, Résolveur, SOA interne, DB
+
+## éléments à rajouter
+
+5 SL2 à rajouter entre le firewall et: la dwz et la trusted zone (coté serveur), la direction, la compta, le hangar et l'atelier.
 
 # solution proposée
 
