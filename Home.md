@@ -1,3 +1,16 @@
+# Informations sur le groupe
+* Membres du groupe : Louis Lombeart, Thomas Deceuninck, Arnaud Meunier
+* [Docker Hub]()
+
+# Répartition des tâches
+
+--- | DNS | WEB | Services Internes | Mail | VoIP | Prototype
+--- | --- | ----| ----------------- | ---- | ---- | ---------
+--- | --- | ----| ----------------- | ---- | ---- | ---------
+--- | --- | ----| ----------------- | ---- | ---- | ---------
+
+
+
 * [Cahier des charges](https://github.com/LouisLombaert/Projet_Admin/wiki/Cahier-des-charges)
 * [Schéma WoodyToys](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Sch%C3%A9ma-WoodyToys)
 # Service DNS public
