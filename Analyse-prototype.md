@@ -1,14 +1,18 @@
 # choix de répartition
 
-Nous avons décidé d'organiser nos VPS selon les différentes zones de notre schéma réseau à savoir la DMZ, la Trusted Zone, et la lan interne
+Nous avons décidé d'organiser nos VPS selon les différentes zones de notre schéma réseau à savoir la DMZ, la Trusted Zone, et la lan interne afin d'avoir la représentation la plus fidèle entre les différentes zones pour un souci de représentation et d'une relative sécurité vis à vis de la Trusted Zone.
 
 ![Capture](https://user-images.githubusercontent.com/73338107/162792179-dede47ce-fef1-4cc4-89e9-47ca914034a2.PNG)
 
+## avantages
 
-## VPS 1 (Arnaud) 
+Meilleure représentation du produit final et plus proche de la réalité.
 
+Seuls 2 VPS Sont nécessaires pour ce schéma.
 
+## inconvénients
 
-## VPS 2 (Louis)
+Certains supports qui sont proches se trouvent sur différents VPS (ex B2B et DB) qui pourrait compliquer la communication.
 
-## VPS 3 (Thomas)
+Un VPS n'est quasiment pas utilisé.
+
