@@ -1,9 +1,9 @@
 # Analyse mail
 ## besoins techniques
 Notre service mail devra fournir: 
-- Des adresses pour les employés (format:  nom.prenom@woodytoys.be)
-- Deux adresses génériques: contact@wooditoys.be -> secrétaire
-                            b2b@wooditoys.be -> commerciaux
+- Des adresses pour les employés (format:  nom.prenom@m1-4.ephec-ti.be)
+- Deux adresses génériques: contact@m1-4.ephec-ti.be -> secrétaire
+                            b2b@m1-4.ephec-ti.be -> commerciaux
 - Client mail classique (pas de webmail)
 - Pouvoir utiliser le mail en dehors de l’entreprise
 
@@ -32,7 +32,7 @@ Pour la partie 'relai' de messages (SMTP), nous avons décidé d'utiliser Postfi
 - Installer postfix ET dovecot dans un conteneur docker
 - le nom de domaine doit être wooditoys.be (dns)
 - Config dans /etc/postfix/main.cf: 
-    * Les adresses doivent être sous le format: ‘user@wooditoys.be’ + adresses génériques.
+    * Les adresses doivent être sous le format: ‘user@m1-4.ephec-ti.be’ + adresses génériques.
     * Ne doit pas relayer les mails des réseaux externes
     * …
 - Dans /etc/aliases, donner un alias par utilisateur ?
