@@ -29,7 +29,7 @@ Sécurisation  |     (2*)    |    (3*)     |        (2*)       |     (3*)    |  
 
 * [Analyse service DNS](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-DNS)
 * [Etat des configurations du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Etat-des-configurations-du-service-A)
-* [Documentation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation-du-service-A)
+* [Documentation du service A](https://github.com/LouisLombaert/Projet_Admin/wiki/Docu-service-DNS)
 * [Sécurisation du service A](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/S%C3%A9curisation-du-service-A)
 
 
