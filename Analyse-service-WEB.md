@@ -3,7 +3,7 @@
 * On doit fournir un service web qui contient 3 sites fournis par l'entreprise : 
    - un site vitrine statique en HTML/CSS qui a pour URL "www.woodytoys.be"
    - un site de vente réservée aux revendeurs en PHP, avec une base de données MySQL et dont l'URL est "b2b.woodytoys.be"
-   - un site interne ?
+   - un site interne également en PHP et avec une db MySQL
 
 # Identification et comparaison des solutions possibles
 
@@ -31,13 +31,21 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 
 * Site vitrine : 
   - URL : www.m1-4.ephec-ti.be (représente www.woodytoys.be)
-  - Ecoute les requêtes HTTP
+  - Ecoute les requêtes HTTP (port TCP 80)
+  - Si HTTPS, rediriger les requêtes du port 80 sur le port TCP 443 
   - Les fichiers partagés se trouvent dans /ver/www/html/vitrineWoody
 
 * Site B2B : 
   - URL : b2b.m1-4.ephec-ti.be (représente b2b.woodytoys.be)
-  - Ecoute les requêtes HTTP
-  - Configurer pour supporter le PHP
+  - Ecoute les requêtes HTTP (port TCP 80)
+  - Si HTTPS, rediriger les requêtes du port 80 sur le port TCP 443 
+  - Configurer pour supporter le PHP (activer le module dédié)
   - Les fichiers partagés se trouvent dans /ver/www/html/b2b
 
-* Site interne ?
+* Site interne 
+
+  - URL : www.local.m1-4.ephec-ti.be
+  - Ecoute les requêtes HTTP (port TCP 80)
+  - Si HTTPS, rediriger les requêtes du port 80 sur le port TCP 443 
+  - Configurer pour supporter le PHP (activer le module dédié)
+  - Les fichiers partagés se trouvent dans /ver/www/html/interneWoody
