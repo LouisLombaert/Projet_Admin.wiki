@@ -8,7 +8,7 @@ Nous avons décidé d'organiser nos VPS selon les différentes zones de notre sc
 
 Meilleure représentation du produit final et plus proche de la réalité.
 
-Seuls 2 VPS Sont nécessaires pour ce schéma.
+Les 3 VPS Sont nécessaires pour ce schéma mais seul 2 seront vraiment importants.
 
 ## inconvénients
 
