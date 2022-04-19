@@ -1,6 +1,6 @@
 # choix de répartition
 
-Nous avons décidé d'organiser nos VPS selon les différentes zones de notre schéma réseau à savoir la DMZ, la Trusted Zone, et la lan interne afin d'avoir la représentation la plus fidèle entre les différentes zones pour un souci de représentation et d'une relative sécurité vis à vis de la Trusted Zone.
+Nous avons décidé d'organiser nos VPS selon les différentes zones de notre schéma réseau à savoir la DMZ, la Trusted Zone, et la lan interne afin d'avoir la représentation la plus fidèle entre les différentes zones pour un souci de représentation et d'une relative sécurité vis à vis de la Trusted Zone. (VPS Louis 176.96.231.205 port 22)
 
 ![Capture](https://user-images.githubusercontent.com/73338107/162792179-dede47ce-fef1-4cc4-89e9-47ca914034a2.PNG)
 
