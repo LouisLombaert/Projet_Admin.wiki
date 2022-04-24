@@ -19,3 +19,9 @@ Le réseau interne est la partie du réseau sécurisée du réseau externe aussi
 4. Unbound : système DNS récent conçu pour être rapide et léger. Sa configuration est simple et a été désigné pour supporter les features les plus récentes du DNS (IPV6, DNSSEC...)
 
 5. Cisco Network Registrar : système DNS et DHCP de Cisco Network, sa dernière mise à jour date de 2016.
+
+# Solution choisie et justification
+
+Nous avons choisi de partir sur bind concernant le SOA et le resolveur car c'est le même que choisi pour notre configuration DNS.
+
+L'analyse DNS https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-DNS offre plus de justification quand à ce choix
