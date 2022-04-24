@@ -1,4 +1,4 @@
-Le réseau interne est la partie du réseau sécurisée du réseau externe aussi appelé DMZ. Cette place doit contenir les différents éléments qui n'ont pas besoin d'être utilisé par l'extèrieur. dans cette liste on retrouve:
+Le réseau interne est la partie du réseau sécurisée du réseau externe aussi appelé Trusted Zone. Cette place doit contenir les différents éléments qui n'ont pas besoin d'être utilisé par l'extèrieur. dans cette liste on retrouve:
 
 - le SOA interne car seul les employés du batiment y ont accès (www.local.m1-4.ephec-ti.be)
 
