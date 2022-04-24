@@ -22,6 +22,13 @@ Le réseau interne est la partie du réseau sécurisée du réseau externe aussi
 
 # Solution choisie et justification
 
-Nous avons choisi de partir sur bind concernant le SOA et le resolveur car c'est le même que choisi pour notre configuration DNS.
+Nous avons choisi de partir sur bind concernant le SOA et le resolveur car c'est le même que choisi pour notre configuration DNS. L'analyse DNS https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-DNS offre plus de justification quand à ce choix
 
-L'analyse DNS https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-DNS offre plus de justification quand à ce choix
+# Eléments de configuration
+
+* Installer BIND dans un container Docker 
+* SOA interne : 
+  - peut faire des récursions
+  - forward les requêtes vers le résolveur interne 
+  - autoritaire de la zone locale
+
