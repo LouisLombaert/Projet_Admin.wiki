@@ -4,6 +4,18 @@ Le réseau interne est la partie du réseau sécurisée du réseau externe aussi
 
 - le résolveur pour les requêtes des employés
 
-- la DB MySQL interrogée uniquement par les serveurs de l entreprise
+- la DB MySQL interrogée uniquement par les serveurs de l entreprise situés dans la DMZ
 
 ![image](https://user-images.githubusercontent.com/73338107/164981791-989b8226-3366-4592-9fbb-c574c91b368f.png)
+
+# Identification et comparaison des solutions possibles
+
+1. BIND : système DNS très populaire, rapide et répandu. Il existe depuis 1986, est régulièrement mis à jour et dispose d'une documentation assez conséquente.
+
+2. Microsoft DNS : système DNS de Microsoft, disponible uniquement sur des serveurs Windows. 
+
+3. PowerDNS : système DNS rapide, sa principale différence est qu'il est capable de stocker ces records sur une base de données.
+
+4. Unbound : système DNS récent conçu pour être rapide et léger. Sa configuration est simple et a été désigné pour supporter les features les plus récentes du DNS (IPV6, DNSSEC...)
+
+5. Cisco Network Registrar : système DNS et DHCP de Cisco Network, sa dernière mise à jour date de 2016.
