@@ -10,9 +10,13 @@ Meilleure représentation du produit final et plus proche de la réalité.
 
 Les 3 VPS Sont nécessaires pour ce schéma mais seul 2 seront vraiment importants.
 
+facilité d'implémentation d'autres modules car zone bien définie.
+
 ## inconvénients
 
 Certains supports qui sont proches se trouvent sur différents VPS (ex B2B et DB) qui pourrait compliquer la communication.
 
 Un VPS n'est quasiment pas utilisé.
+
+dans le cas où on envisage l'ajout de nouveaux services, les VPS risquent d'être surchargé plus rapidement.
 
