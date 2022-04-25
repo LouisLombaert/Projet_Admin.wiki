@@ -6,6 +6,8 @@ Le réseau interne est la partie du réseau sécurisée du réseau externe aussi
 
 - la DB MySQL interrogée uniquement par les serveurs de l entreprise situés dans la DMZ
 
+- le web interne car il n a pas besoin d interagir avec l extérieur
+
 ![image](https://user-images.githubusercontent.com/73338107/164981791-989b8226-3366-4592-9fbb-c574c91b368f.png)
 
 # Identification et comparaison des solutions possibles
@@ -31,4 +33,11 @@ Nous avons choisi de partir sur bind concernant le SOA et le resolveur car c'est
   - peut faire des récursions
   - forward les requêtes vers le résolveur interne 
   - autoritaire de la zone locale
+*resolver : 
+  - 
+*DB : 
+  - 
+*site interne : 
+  - 
+
 
