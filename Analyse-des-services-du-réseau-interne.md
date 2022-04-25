@@ -33,11 +33,16 @@ Nous avons choisi de partir sur bind concernant le SOA et le resolveur car c'est
   - peut faire des récursions
   - forward les requêtes vers le résolveur interne 
   - autoritaire de la zone locale
-*resolver : 
-  - 
-*DB : 
-  - 
-*site interne : 
-  - 
+* resolver : 
+  - doit gérer les requètes DNS des employés de l'entreprise
+* DB : 
+  - doit communiquer avec les 3 serveurs web (B2B vitrine et local)
+* site interne : 
+  - installation de apache
+  - URL : www.local.m1-4.ephec-ti.be
+  - Ecoute les requêtes HTTP (port TCP 80)
+  - Si HTTPS, rediriger les requêtes du port 80 sur le port TCP 443 
+  - Configurer pour supporter le PHP (activer le module dédié)
+  - Les fichiers partagés se trouvent dans /ver/www/html/interneWoody
 
 
