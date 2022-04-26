@@ -13,6 +13,7 @@ On précise qu’on écoute toute les interfaces et ips (y compris l’ipv6).
 On interdit la récursion
 On accepte toute les requêtes
 N’importe quel ip peut transférer (copier) les informations sur la zone.
+
     zone "m1-4.ephec-ti.be" {
         type master;
         file "/etc/bind/db.ephec-ti";
