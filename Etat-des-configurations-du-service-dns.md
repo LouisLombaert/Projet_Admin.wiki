@@ -1,7 +1,6 @@
 Pour configurer bind dans un conteneur docker, nous avons 3 fichiers importants que nous allons ajouter dans un dossier bind:
 ### named.conf (fichier de noms):
    options {
-   
     listen-on-v6{any; };
     listen-on {any; };
  
