@@ -49,7 +49,7 @@ Le serveur DNS principal de notre domaine est ns.m1-4.ephec-ti.be, l'adresse mai
 On utilise la librairie ubuntu.
 
     RUN apt update && apt upgrade -y
-    RUN apt install -y bind9 bind9utils bind9-doc dnsutils -y
+    RUN apt install -y bind9 bind9utils bind9-doc dnsutils
 
  On télécharge les infos sur le package à partir d’internet et on fait une mise à jour de tous les packets. On installe ensuite bind9 (ainsi que la doc et les dépendances).
 
