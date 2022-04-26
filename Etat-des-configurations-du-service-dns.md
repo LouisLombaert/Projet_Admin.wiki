@@ -1,13 +1,13 @@
 Pour configurer bind dans un conteneur docker, nous avons 3 fichiers importants que nous allons ajouter dans un dossier bind:
 ### named.conf (fichier de noms):
-   options {
-    listen-on-v6{any; };
-    listen-on {any; };
+    options {
+        listen-on-v6{any; };
+        listen-on {any; };
  
-    recursion no;
-    allow-query {any;};
-    allow-transfer {none;};
-   };
+        recursion no;
+        allow-query {any;};
+        allow-transfer {none;};
+    };
 
 On précise qu’on écoute toute les interfaces et ips (y compris l’ipv6).
 On interdit la récursion
