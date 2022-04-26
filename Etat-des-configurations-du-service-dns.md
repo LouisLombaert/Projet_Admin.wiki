@@ -45,15 +45,21 @@ Le serveur DNS principal de notre domaine est ns.m1-4.ephec-ti.be, l'adresse mai
 ###  Dockerfile (fichier Docker):
 
     FROM ubuntu:18.04
+
 On utilise la librairie ubuntu.
+
     RUN apt update && apt upgrade -y
     RUN apt install -y bind9 bind9utils bind9-doc dnsutils -y
 
  On télécharge les infos sur le package à partir d’internet et on fait une mise à jour de tous les packets. On installe ensuite bind9 (ainsi que la doc et les dépendances).
+
     EXPOSE 53/UDP
     EXPOSE 53/TCP
+
  on copie les deux fichiers importants ver /etc/bind: named.conf et db.ephec-ti. 
+
     CMD ["named", "-g"]
+
 On lance ensuite la commande named -g
 
 Pour installer docker sur notre vps (et donc sous ubuntu 18.04) -> sudo apt install docker -ce 
