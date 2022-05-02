@@ -63,10 +63,16 @@ On utilise la librairie ubuntu.
 On lance ensuite la commande named -g
 
 Installer docker sur notre vps (et donc sous ubuntu 18.04) 
+
     sudo apt install docker -ce 
+
 On créer ensuite notre image ‘bind’
+
     sudo docker build bind . 
+
 (. car on précise qu’elle doit se construire depuis le répertoire courant).
 On peut ensuite créer le conteneur 
+
     sudo docker run -dp 53:53 bind. 
+
 On remarque donc que notre conteneur est démarré, on remarque également que nos fichiers de config on été copié dans /etc/bind.
