@@ -30,7 +30,7 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 
 * Microsoft DNS : ce système est propriétaire et ne tourne pas sur Linux.
 * PowerDNS : sa principale différence ne nous intéresse pas dans le cadre de ce projet et il n'a pas de mention si oui ou non, il supporte l'IPV6
-* Unbound : il ne permet pas d'être un SOA, nous obligeant à le coupler à un autre système DNS, ce qui risque de nous compliquer la tâche ou tout du moins, nous prendre plus de temps.
+* Unbound : il ne permet pas d'être un SOA, or notre système interne en possède un.
 * Cisco Network Registrar : ce système est propriétaire, ne supporte pas DNSSEC et n'a plus eu de mise à jour depuis 2016.
 
 # Eléments de configuration
