@@ -24,7 +24,7 @@ Le réseau interne est la partie du réseau sécurisée du réseau externe aussi
 
 # Solution choisie et justification
 
-Nous avons choisi de partir sur le service BIND. En effet, il est régulièrement mis à jour limitant le nombre de failles de sécurité exploitables, il supporte beaucoup de features modernes telles que l'IPV6, le DNSSEC (pour la sécurité), le RNDC (mise à jour configuration à distance de manière sécurisée ...). Sa documentation est conséquente et complète et sa base d'utilisateurs est importante, ce qui permet de nous faciliter la vie en cas de problème. Et pour terminer, BIND est compatible avec Linux donc fonctionnera sur nos VPS et il dispose de licences assez permissives (BSD, MLP 2.0).
+Pour le résolveur et le SOA interne, nous avons choisi de partir sur le service BIND. En effet, il est régulièrement mis à jour limitant le nombre de failles de sécurité exploitables, il supporte beaucoup de features modernes telles que l'IPV6, le DNSSEC (pour la sécurité), le RNDC (mise à jour configuration à distance de manière sécurisée ...). Sa documentation est conséquente et complète et sa base d'utilisateurs est importante, ce qui permet de nous faciliter la vie en cas de problème. Et pour terminer, BIND est compatible avec Linux donc fonctionnera sur nos VPS et il dispose de licences assez permissives (BSD, MLP 2.0).
 
 Nous listons également ci-dessous quelques raisons de pourquoi les autres solutions envisagées ont été écarté : 
 
@@ -32,6 +32,8 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 * PowerDNS : sa principale différence ne nous intéresse pas dans le cadre de ce projet et il n'a pas de mention si oui ou non, il supporte l'IPV6
 * Unbound : il ne permet pas d'être un SOA, or notre système interne en possède un.
 * Cisco Network Registrar : ce système est propriétaire, ne supporte pas DNSSEC et n'a plus eu de mise à jour depuis 2016.
+
+Pour la DB SQL rien de spécial ne doit être implémenter.
 
 # Eléments de configuration
 
