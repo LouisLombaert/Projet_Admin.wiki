@@ -1,15 +1,13 @@
 Le réseau interne est la partie du réseau sécurisée du réseau externe aussi appelé Trusted Zone. Cette place doit contenir les différents éléments qui n'ont pas besoin d'être utilisé par l'extèrieur. dans cette liste on retrouve:
 
-- le SOA interne car seul les employés du batiment y ont accès (www.local.m1-4.ephec-ti.be)
+- le SOA interne car seul les employés du batiment y ont accès (www.local.m1-4.ephec-ti.be) (port 8001)
 
-- le résolveur pour les requêtes des employés
+- le résolveur pour les requêtes des employés (port 53)
 
-- la DB MySQL interrogée uniquement par les serveurs de l entreprise situés dans la DMZ
+- la DB MySQL interrogée uniquement par les serveurs de l entreprise situés dans la DMZ (port 3306)
 
-- le web interne car il n a pas besoin d interagir avec l extérieur 
+- le web interne car il n a pas besoin d interagir avec l extérieur (port 80 443)
 
-
-![image](https://user-images.githubusercontent.com/73338107/164981791-989b8226-3366-4592-9fbb-c574c91b368f.png)
 
 # Identification et comparaison des solutions possibles
 
