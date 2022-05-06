@@ -33,10 +33,15 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 * Unbound : il ne permet pas d'être un SOA, or notre système interne en possède un.
 * Cisco Network Registrar : ce système est propriétaire, ne supporte pas DNSSEC et n'a plus eu de mise à jour depuis 2016.
 
-Pour la DB SQL le choix obligatoire est MYSQL imposé par le site B2B et interne. Il a l avantage d'être compatible avec du PHP, d'être populaire et open source ce qui le rend très bien documenté. il fonctionne sous linux et windows.
+Pour la DB SQL le choix obligatoire est MYSQL imposé par le site B2B et interne. Il a l avantage d'être compatible avec du PHP, d'être populaire et open source ce qui le rend très bien documenté. il fonctionne sous linux et windows donc marche sur nos VPS.
 
+Pour ce qui concerne le site interne, nous avons choisi de partir sue le service web Apache. Il est régulièrement mis à jour ; il est open source, ce qui ; il est compatible avec Linux donc fonctionnera sur nos VPS ; son support et sa documentation sont conséquents, nous facilitant la vie en cas de problèmes et il supporte le PHP. Pour terminer, ce choix a été fait car nous nous sommes déjà familiarisé avec Apache durant le quadri 1. 
 
+Ci-dessous quelques raisons de pourquoi les autres solutions envisagées ont été écarté:
 
+* IIS : ce service est propriétaire et ne tourne pas sur Linux.
+* Nginx : il n'est pas possible d'intégrer de module PHP directement et nécessite d'utiliser l'aspect reverse proxy du service pour cela, ce qui complique la configuration en général. 
+* Google web service : ce service est propriétaire.
 
 
 # Eléments de configuration
