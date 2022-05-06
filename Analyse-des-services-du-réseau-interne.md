@@ -33,7 +33,11 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 * Unbound : il ne permet pas d'être un SOA, or notre système interne en possède un.
 * Cisco Network Registrar : ce système est propriétaire, ne supporte pas DNSSEC et n'a plus eu de mise à jour depuis 2016.
 
-Pour la DB SQL rien de spécial ne doit être implémenter.
+Pour la DB SQL le choix obligatoire est MYSQL imposé par le site B2B et interne. Il a l avantage d'être compatible avec du PHP, d'être populaire et open source ce qui le rend très bien documenté. il fonctionne sous linux et windows.
+
+
+
+
 
 # Eléments de configuration
 
@@ -46,6 +50,7 @@ Pour la DB SQL rien de spécial ne doit être implémenter.
   - doit gérer les requètes DNS des employés de l'entreprise
 * DB : 
   - doit communiquer avec les 3 serveurs web (B2B vitrine et local)
+  - installer mysql sur docker via : docker pull mysql; docker run -d --name mysql-server -p 3306:3306 -e "MYSQL_ROOT_PASSWORD=..." mysql;
 * site interne : 
   - installation de apache
   - URL : www.local.m1-4.ephec-ti.be
