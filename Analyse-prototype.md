@@ -24,4 +24,4 @@ dans le cas où on envisage l'ajout de nouveaux services, les VPS risquent d'êt
 
 La taille de nos VPS nous oblige à utiliser plus de 1 VPS. Cela peut alourdir l'admisitration et la configuration des 3 VPS qui au lieu de tout lier en 1 fois, nous demande d'une part de les faire communiquer, mais également de doubler certaine partie. Faisant d'une part une perte sèche de mémoire (même si minime), d'une autre part plus de temp et de difficulté d'administration.
 
-
+Un gros point faible est l'obligation de la DB à communiquer avec internet pour fournir ses informations sur l autre VPS. dans l'immédiat c'est qqch qu'il faut à tout pris éviter, un point important sera mis sur la sécurité afin d'éviter toute fuite de donnée. (clé de cryptage ou autre.)
