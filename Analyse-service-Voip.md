@@ -45,7 +45,7 @@ l’adresse de contact (contact@m1-4.ephec.be) est définie dans le serveur mail
 /etc/asterisk/extensions.conf
 /etc/asterisk/voicemail.conf
 
-/etc/asterisk/sip.conf:
+### /etc/asterisk/sip.conf:
 éventuellement modifier la langue (anglais -> français)
 
 ### /etc/asterisk/users.conf:
