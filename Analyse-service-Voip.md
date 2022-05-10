@@ -25,7 +25,9 @@ Nous avons choisi l’ipbx Asterisk, en effet, celui-ci dispose des avantages su
 - open source
 - permet la connexion de lignes téléphoniques analogiques
 - administration simple (interface intuitive)
+
 Voici la liste des autres solutions et pourquoi nous les avons écartés:
+
 - 3CX, Sipleo: pas open source
 - Bayonne: moin bien documenté, la configuration du matériel est beaucoup plus complexe, par rapport à Asterisk
 - Sipx: moins documenté que Asterisk
