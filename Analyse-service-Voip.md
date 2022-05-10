@@ -38,7 +38,7 @@ Voici la liste des autres solutions et pourquoi nous les avons écartés:
 # Éléments de configurations
 Installer Asterisk dans un conteneur docker. 
 
-l’adresse de contact (contact@m1-4.ephec.be) est définie dans le serveur mail.
+L’adresse de contact (contact@m1-4.ephec.be) est définie dans le serveur mail.
 4 fichiers de configuration:
 /etc/asterisk/sip.conf
 /etc/asterisk/users.conf
