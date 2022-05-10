@@ -222,7 +222,8 @@ exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
 # Conteneur docker
 
 ### Construire l'image 
-Rendez-vous dans le dossier contenant le DockerFile ([ici](https://github.com/LouisLombaert/Projet_Admin/tree/main/Voip) de la répertoire GitHub) et tapez cette commande : `docker build -t VOIP_image`
+Rendez-vous dans le dossier contenant le DockerFile ([ici](https://github.com/LouisLombaert/Projet_Admin/tree/main/Voip) de la répertoire GitHub) et tapez cette commande :
+ `docker build -t VOIP_image`
 
 ### Construire le conteneur
 Une fois l'image construite tapez cette commande:
