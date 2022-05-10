@@ -48,15 +48,15 @@ l’adresse de contact (contact@m1-4.ephec.be) est définie dans le serveur mail
 /etc/asterisk/sip.conf:
 éventuellement modifier la langue (anglais -> français)
 
-/etc/asterisk/users.conf:
+### /etc/asterisk/users.conf:
 configurer les utilisateurs (directeur, secrétaire, ouvriers, comptables, commerciaux)
 type:  peer (appel sortant), user (appel entrant), friend  (appel sortant + entrant)
 
-/etc/asterisk/extensions.conf:
+### /etc/asterisk/extensions.conf:
 configurer les contextes: les utilisateurs faisant partie d’un contexte peuvent communiquer entre eux …
 
 
-/etc/asterisk/voicemail.conf:
+### /etc/asterisk/voicemail.conf:
 configurer la boîte vocale
 
 
