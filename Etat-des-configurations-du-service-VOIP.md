@@ -10,8 +10,8 @@ allowguest=yes
 
 
 udpbindaddr=0.0.0.0     
-tcpenable=yes          
-tcpbindaddr=0.0.0.0     
+tcpenable=no        
+    
 
 
 localnet=192.168.0.3   
