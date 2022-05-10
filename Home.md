@@ -61,5 +61,5 @@ Sécurisation  |     (2*)    |    (3*)     |        (2*)       |     (3*)    |  
 
 * [Analyse service VoIP](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-Voip)
 * [Etat des configurations du service B](https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-du-service-VOIP)
-* [Documentation du service B]
+* [Documentation du service VoIP](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentation-du-service-VoIP)
 * [Sécurisation du service B]
