@@ -1,12 +1,13 @@
 # Besoins techniques:
 Les clients doivent pouvoir joindre l’entreprise en voip depuis l'extérieur, via l'adresse contact@m1-4.ephec.be, ces appels arrivent chez la secrétaire. Les employés peuvent communiquer à l'intérieur et à l’extérieur de l’entreprise. 
-DIff employés:
-ouvriers: peuvent joindre les autres services internes
-secrétaire: softphone -> peut contacter n’importe qui
-comptables: 2 bureau -> 1 num par bureau + 1 num pour le premier comptable dispo: peuvent joindre tous le mondes sauf direction
-commerciaux: peuvent joindre tous le monde sauf directeur
-Directeur: peut joindre tout le monde, ne peut pas être joint directement ( doivent passer par la secrétaire).
-Doivent disposer d’une boîte vocale -> rachat d’une autre entreprise -> on doit fusionner deux réseaux d’entreprises ( les 2 plans d'adressage doivent fusionner avec le moins de changement possible -> 2 serveurs de téléphonie doivent pouvoir se contacter.
+Différents employés:
+- ouvriers: peuvent joindre les autres services internes
+- secrétaire: softphone -> peut contacter n’importe qui
+- comptables: 2 bureau -> 1 num par bureau + 1 num pour le premier comptable dispo: peuvent joindre tous le mondes sauf direction
+- commerciaux: peuvent joindre tous le monde sauf directeur
+- Directeur: peut joindre tout le monde, ne peut pas être joint directement ( doivent passer par la secrétaire).
+
+Les employés doivent disposer d’une boîte vocale, cela implique le rachat d’une autre entreprise -> on doit fusionner deux réseaux d’entreprises ( les 2 plans d'adressage doivent fusionner avec le moins de changement possible -> 2 serveurs de téléphonie doivent pouvoir se contacter.
 
 BONUS: fonctionalités secondaires (visioconférences, passerele vers télepho,ie classique)
 
