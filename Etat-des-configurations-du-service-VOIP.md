@@ -223,10 +223,12 @@ exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
 
 ### Construire l'image 
 Rendez-vous dans le dossier contenant le DockerFile ([ici](https://github.com/LouisLombaert/Projet_Admin/tree/main/Voip) de la répertoire GitHub) et tapez cette commande :
+
  `docker build -t VOIP_image`
 
 ### Construire le conteneur
 Une fois l'image construite tapez cette commande:
+
 `docker run -d -p 5060:5060/udp --name VOIP_conteneur VOIP_image` 
 
 ### Lancer le conteneur
