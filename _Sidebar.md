@@ -48,5 +48,5 @@
 
 * [Analyse service VoIP](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-Voip)
 * [Etat des configurations du service VoIP](https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-du-service-VOIP)
-* [Documentation du service B]
+* [Documentation du service VoIP](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentation-du-service-VoIP)
 * [Sécurisation du service B]
