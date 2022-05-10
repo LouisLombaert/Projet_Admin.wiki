@@ -12,16 +12,16 @@ Les employés doivent disposer d’une boîte vocale, cela implique le rachat d�
 BONUS: fonctionalités secondaires (visioconférences, passerele vers télepho,ie classique)
 
 # Identifications et comparaisons des solutions disponibles
-- Asterisk: Ipbx (PABX (Private Automatic Branch exChange (commutateurs téléphoniques) ip) complet et performant, personnalisable
+- Asterisk: IPBX (PABX (Private Automatic Branch exChange (commutateurs téléphoniques) ip) complet et performant, personnalisable
 - Freeswitch: logiciel open source, communication en temps réel
-- CallWeaver: Ipbx open source, indépendant, dirigé par la communauté
+- CallWeaver: IPBX open source, indépendant, dirigé par la communauté
 - Sipx: IPBX open source sous Linux
-- Bayonne: ipbx open source, évolutif et indépendant des médias 
-- 3CX: ipbx prêt à l’emploi (payant)
+- Bayonne: IPBX open source, évolutif et indépendant des médias 
+- 3CX: IPBX prêt à l’emploi (payant)
 - Sipleo: IPBX destiné aux entreprises  (payant)
 
 # Solutions choisies et justifications
-Nous avons choisi l’ipbx Asterisk, en effet, celui-ci dispose des avantages suivant:
+Nous avons choisi l’IPBX Asterisk, en effet, celui-ci dispose des avantages suivant:
 - souple (compatible avec la majorité des protocoles)
 - open source
 - permet la connexion de lignes téléphoniques analogiques
@@ -32,7 +32,7 @@ Voici la liste des autres solutions et pourquoi nous les avons écartés:
 - 3CX, Sipleo: pas open source
 - Bayonne: moin bien documenté, la configuration du matériel est beaucoup plus complexe, par rapport à Asterisk
 - Sipx: moins documenté que Asterisk
-- CallWeaver: dernière maj date d’il y a plusieurs années, semble délaissé par ses dév.
+- CallWeaver: dernière maj date d’il y a plusieurs années, semble délaissé par ses développeurs.
 - Freeswitch: moins populaire que Asterisk, donc moins documenté
 
 # Éléments de configurations
