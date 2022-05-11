@@ -103,3 +103,13 @@ La notation se fait ainsi : `_1[0-5]X`
    * 1 : le numéro commence par 1
    * [0-5] : le deuxième chiffre du numéro est 0, 1, 2, 3, 4 ou 5
    * X : le dernier numéro est un chiffre de 0 à 9 (== [0-9])
+
+# Mise à jour d'Astérisk
+
+1. Sauvegarder vos fichiers de configuration (`sip.conf, users.conf, extension.conf, voicemail.conf`).
+2. Rendez-vous en ligne de commande et tapez `apt-get update && sudo apt-get upgrade`
+3. Ensuite, tapez `apt-get install asterisk -y`
+4. Remplacer les fichiers de configuration par défaut par ceux sauvegarder à l'étape 1.
+NB : si vous voulez garder le contenu des voicemail durant la mise à jour, sauvegarder le fichier `/var/spool/asterisk/voicemail/ ` 
+
+# Troubleshouting
