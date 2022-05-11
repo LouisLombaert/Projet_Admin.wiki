@@ -2,20 +2,19 @@
 ### Fichier sip.conf
 ```
 [general]
-context=public          
-blindport=5060          
-srvlookup=yes           
-language=fr             
-allowguest=yes          
+context=public          ; Contexte par défaut d'un appel = contexte si l'appelant n'existe pas dans user.conf
+blindport=5060          ; Ecoute sur le port 5060 (port par défaut de SIP)
+srvlookup=yes           ; Utilise le DNS pour les appels sortant
+language=fr             ; Défini la langue
+allowguest=yes          ; Autorise les appels extérieur entrant
 
 
-udpbindaddr=0.0.0.0     
-tcpenable=no        
-    
+udpbindaddr=0.0.0.0     ; Ecoute sur toutes les interfaces pour des requête UDP
+tcpenable=no            ; Désactive le support TCP
 
 
-localnet=192.168.0.3   
-externip=192.168.0.3    
+localnet=192.168.0.3    ; Adresse IP dans le réseau local
+externip=192.168.0.3    ; Adresse IP publique
 ```
 
 ### Fichier users.conf
@@ -23,9 +22,9 @@ externip=192.168.0.3
 ```
 [general]
 
-hasvoicemail=yes        
-hassip=yes             
-callwaiting=yes
+hasvoicemail=yes        ; Active les boites voicemail
+hassip=yes              ; active le SIP peer-to-peer
+callwaiting=yes         
 threewaycalling=yes
 callwaitingcallerid=yes
 transfer=yes
@@ -37,26 +36,26 @@ pickupgroup=1
 nat=yes
 
 
-[conf_template](!)
-host=dynamic        
-nat=yes             
-dtmfmode=rfc2833    
-type=friend
+[conf_template](!)     ; Template de configuration des utilisateurs 
+host=dynamic           ; l'adresse IP est donné par l'utilisateur
+nat=yes                ; permet à Astérisk de se débrouiller avec la nat
+dtmfmode=rfc2833       ; Défini le format DTMF
+type=friend            ; type d'appel, dans ce cas entrant et sortant
 
           
-disallow=all        
-allow=ulaw          
-allow=alaw        
-allow=gsm           
+disallow=all           ; Désactive tout les codecs = algo d'encodage + décodage
+allow=ulaw             ; Codec pour Amérique du Nord et Japon
+allow=alaw             ; Codec pour le reste du monde
+allow=gsm              ; Codec pour les GSM
 
 
 hassip=yes          
-hasiax=no           
+hasiax=no              ; Pas de IAX friend 
 callwaiting = yes
 transfer=yes
 canpark=yes
 hasvoicemail=yes
-qualify=yes         
+qualify=yes            ; Check si l'appareil est encore en ligne
 threewaycalling=yes
 
 
@@ -64,10 +63,10 @@ threewaycalling=yes
 
 
 ; direction
-[100](conf_template)
-username=directeur      
-secret=@directeur@1234 
-context=direction       
+[100](conf_template)      ; numéro du l'utilisateur (cf. Dialplan)
+username=directeur        ; nom de l'utilisateur
+secret=@directeur@1234    ; mot de passe pour se connecté 
+context=direction         ; contexte de l'utilisateur
 
 [101](conf_template)
 username=secretaire     
@@ -116,16 +115,16 @@ context=atelier
 
 ```
 [general]
-maxmsg=100     
-minmessage=2    
-maxsilence=1    
-maxlogins=3     
-saycid=no       
+maxmsg=100                    ; Nombre maximum de message sur une boite
+minmessage=2                  ; Durée minimum du message pour être sauvegarder
+maxsilence=1                  ; Temps de silence avant que le message soit considérer comme terminé
+maxlogins=3                   ; Nombre de tentatives de connexion
+saycid=no                     ; Ne dicte pas le numéro de l'appelant avant de jouer le message
 
 
-[voicemail_direction]
-100 => 3461, directeur
-101 => 6134, secretaire
+[voicemail_direction]         ; boite voicemail de la direction
+100 => 3461, directeur        ; boite de l'utilisateur 100
+101 => 6134, secretaire       ; boite de l'utilisateur 101
 
 [voicemail_comercial]
 200 => 6794, commercial1
@@ -138,7 +137,6 @@ saycid=no
 
 [voicemail_atelier]
 400 => 4613, atelier
-
 ```
 
 ### Fichier extension.conf
@@ -150,16 +148,16 @@ writeprotect=no
 clearglobalvars=no
 
 ; les voicemail sont accessible au numéro X9X 
-[direction]
-exten => _1[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _1[0-8]X, 2, Voicemail(${EXTEN}@voicemail_direction)
+[direction]                                                             ; indique à quel contexte appartient le traitement
+exten => _1[0-8]X, 1, Dial(SIP/${EXTEN}, 30)                            ; si le numéro XXX est appelé, faire sonner chez le destinataire pendant 30 sec
+exten => _1[0-8]X, 2, Voicemail(${EXTEN}@voicemail_direction)           ; si le destinataire ne réponds pas, redirection vers le voicemail
 
 ; voicemail
-exten => 190, 1, Answer()
-exten => 190, 2, VoiceMailMain(${CALLERID(num)}@voicemail_direction) 
+exten => 190, 1, Answer()                                               ; Astérisk réponds automatiquement
+exten => 190, 2, VoiceMailMain(${CALLERID(num)}@voicemail_direction)    ; Lis les messages du voicemail si l'utilisateur existe
 
 ; appel autres services
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
+exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)                     ; Redirige vers le traitement d'un autre contexte
 exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
 exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
 
@@ -217,6 +215,10 @@ exten => 490, 2, VoiceMailMain(${CALLERID(num)}@voicemail_atelier)
 exten => _1[0-8]X, 1, Goto(direction, 101, 1)
 exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
 exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
+
+
+[public]
+extens => _[1-4]XX, 1, Goto(direction, 101, 1)
 ```
 
 # Conteneur docker
