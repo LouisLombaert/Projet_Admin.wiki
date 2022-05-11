@@ -1,224 +1,105 @@
 # Explication des fichiers de configuration
 
 ### sip.conf
-Ce fichier contient la configuration globale d'Astérisk
-``` 
-[general]
-context=public          ; Contexte par défaut d'un appel = contexte si l'appelant n'existe pas dans user.conf
-blindport=5060          ; Ecoute sur le port 5060 (port par défaut de SIP)
-srvlookup=yes           ; Utilise le DNS pour les appels sortant
-language=fr             ; Défini la langue
-allowguest=yes          ; Autorise les appels extérieur entrant
-
-
-udpbindaddr=0.0.0.0     ; Ecoute sur toutes les interfaces pour des requête UDP
-tcpenable=no            ; Désactive le support TCP
-
-
-localnet=192.168.0.3    ; Adresse IP dans le réseau local
-externip=192.168.0.3    ; Adresse IP publique
-```
+Ce fichier contient la configuration globale d'Astérisk.
 
 ### users.conf
-Ce fichier permet de configurer tout les utilisateurs du service
-```
-[general]
-
-hasvoicemail=yes        ; Active les boites voicemail
-hassip=yes              ; active le SIP peer-to-peer
-callwaiting=yes         
-threewaycalling=yes
-callwaitingcallerid=yes
-transfer=yes
-canpark=yes
-cancallforward=yes
-callreturn=yes
-callgroup=1
-pickupgroup=1
-nat=yes
-
-
-[conf_template](!)     ; Template de configuration des utilisateurs 
-host=dynamic           ; l'adresse IP est donné par l'utilisateur
-nat=yes                ; permet à Astérisk de se débrouiller avec la nat
-dtmfmode=rfc2833       ; Défini le format DTMF
-type=friend            ; type d'appel, dans ce cas entrant et sortant
-
-          
-disallow=all           ; Désactive tout les codecs = algo d'encodage + décodage
-allow=ulaw             ; Codec pour Amérique du Nord et Japon
-allow=alaw             ; Codec pour le reste du monde
-allow=gsm              ; Codec pour les GSM
-
-
-hassip=yes          
-hasiax=no              ; Pas de IAX friend 
-callwaiting = yes
-transfer=yes
-canpark=yes
-hasvoicemail=yes
-qualify=yes            ; Check si l'appareil est encore en ligne
-threewaycalling=yes
-
-
-; UTILISATEURS
-
-
-; direction
-[100](conf_template)      ; numéro du l'utilisateur (cf. Dialplan)
-username=directeur        ; nom de l'utilisateur
-secret=@directeur@1234    ; mot de passe pour se connecté 
-context=direction         ; contexte de l'utilisateur
-
-[101](conf_template)
-username=secretaire     
-secret=@secretaire@1234 
-context=direction       
-
-
-; commerciaux
-[200](conf_template)
-username=commercial1      
-secret=@commercial1@1234  
-context=commercial       
-
-[201](conf_template)
-username=commercial2      
-secret=@commercial2@1234  
-context=commercial   
- 
-
-; comptabilité
-[300](conf_template)
-type=peer                  
-username=comptabilitefixe    
-secret=@comptafixe@1234  
-context=compta
-
-[301](conf_template)
-username=comptabilite1     
-secret=@compta1@1234  
-context=compta
-
-[302](conf_template)
-username=comptabilite2     
-secret=@compta2@1234  
-context=compta
-
-
-; atelier
-[400](conf_template)
-username=atelier
-secret=@atelier@1234
-context=atelier
-```
+Ce fichier permet de configurer tout les utilisateurs du service. C'est ici que l'on peut ajouter/modifier/supprimer les utilisateurs présent dans le service VoIP.
 
 ### voicemail.conf
-Ce fichier permet de configurer les boites voicemail des utilisateurs
-
-```
-[general]
-maxmsg=100                    ; Nombre maximum de message sur une boite
-minmessage=2                  ; Durée minimum du message pour être sauvegarder
-maxsilence=1                  ; Temps de silence avant que le message soit considérer comme terminé
-maxlogins=3                   ; Nombre de tentatives de connexion
-saycid=no                     ; Ne dicte pas le numéro de l'appelant avant de jouer le message
-
-
-[voicemail_direction]         ; boite voicemail de la direction
-100 => 3461, directeur        ; boite de l'utilisateur 100
-101 => 6134, secretaire       ; boite de l'utilisateur 101
-
-[voicemail_comercial]
-200 => 6794, commercial1
-201 => 9476, commercial2
-
-[voicemail_compta]
-300 => 9999, comptabilitefixe         
-301 => 1973, comptabilite1
-302 => 3791, comptabilite2
-
-[voicemail_atelier]
-400 => 4613, atelier
-
-```
+Ce fichier permet de configurer les boites voicemail des utilisateurs. C'est ici que l'on peut ajouter/modifier/supprimer les boites voicemail des utilisateurs du service VoIP.
 
 ### extension.conf
-Ce fichier contient la gestion des appels
+Ce fichier contient la gestion des appels. Ce fichier permet de définir comment Astérisk doit réagir en fonction du contexte de l'utilisateur et du numéro qu'il appel.
 
+# Table d'adressage des numéros
+Chaque service dispose de 90 numéros (de X00 à X89) et 10 numéros de voicemail (de x90 à x99). Le X correspond à un numéro de 1 à 9 et est identique pour tout les utilisateurs dans un même service. Si un service à besoins de plus de 90 numéros, il y a moyen de prendre chez ceux destinés aux boites voicemail tant qu'il sont non-utilisés. Si cela ne suffit toujours pas, l'adressage actuel ne fonctionnera pas.
+
+Service | Poste | Numéro  
+------- | ----- | ------
+Direction | ---------- | 100 -> 189 
+Direction |  directeur | 100
+Direction | secrétaire | 101
+Voicemail_direction | ---------- | 190
+--------- | ---------- | ---
+Commercial | ---------- | 200 -> 289
+Commercial | commercial1 | 200
+Commercial | commercial2 | 201
+Voicemail_commercial | ---------- | 290
+--------- | ---------- | ---
+Compta | ---------- | 300 -> 390
+Compta | comptabilitefixe | 300
+Compta | comptabilite1 | 301
+Compta | comptabilite2 | 302
+Voicemail_compta | ---------- | 390
+--------- | ---------- | ---
+Atelier | ---------- | 400 -> 490
+Atelier | atelier | 400
+Voicemail_atelier | ---------- | 490
+
+
+# Modification du service
+## Ajout d'un utilisateur 
+
+Rendez-vous dans le fichier `users.conf` et rajouter du code qui respecte ce format : 
 ```
-[general]
-static=yes
-writeprotect=no
-clearglobalvars=no
-
-; les voicemail sont accessible au numéro X9X 
-[direction]                                                             ; indique à quel contexte appartient le traitement
-exten => _1[0-8]X, 1, Dial(SIP/${EXTEN}, 30)                            ; si le numéro XXX est appelé, faire sonner chez le destinataire pendant 30 sec
-exten => _1[0-8]X, 2, Voicemail(${EXTEN}@voicemail_direction)           ; si le destinataire ne réponds pas, redirection vers le voicemail
-
-; voicemail
-exten => 190, 1, Answer()                                               ; Astérisk réponds automatiquement
-exten => 190, 2, VoiceMailMain(${CALLERID(num)}@voicemail_direction)    ; Lis les messages du voicemail si l'utilisateur existe
-
-; appel autres services
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)                     ; Redirige vers le traitement d'un autre contexte
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
-
-
-
-[commercial]
-exten => _2[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _2[0-8]X, 2, Voicemail(${EXTEN}@voicemail_comercial)
-
-; voicemail
-exten => 290, 1, Answer()
-exten => 290, 2, VoiceMailMain(${CALLERID(num)}@voicemail_comercial)
-
-; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
-
-
-
-[compta]
-; 1er compta dispo
-exten => 300, 1, Dial(SIP/301&SIP/302, 30)
-exten => 300, 2, Voicemail(300@voicemail_compta)
-
-; un compta en particulier
-exten => _3[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _3[0-8]X, 2, VoiceMailMain(${CALLERID(num)}@voicemail_compta)
-
-; voicemail
-; voicemail commun
-exten => 390, 1, Answer()
-exten => 390, 2, VoiceMailMain(300@voicemail_compta)
-
-;voicemail perso
-exten => 391, 1, Answer()
-exten => 391, 2, VoiceMailMain(${CALLERID(num)}@voicemail_compta)
-
-; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
-
-
-
-[atelier]
-exten => _4[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _4[0-8]X, 2, VoiceMailMain(${CALLERID(num)}@voicemail_atelier)
-
-; voicemail
-exten => 490, 1, Answer()
-exten => 490, 2, VoiceMailMain(${CALLERID(num)}@voicemail_atelier)
-
-; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
-
+[NUMERO DE L'UTILISATEUR](conf_template)
+username= NOM D'UTILISATEUR     
+secret= MOT DE PASSE DE L'UTILISATEUR 
+context= CONTEXTE DE L'UTILISATEUR
 ```
+Voici un exemple : 
+```
+[500](conf_template)
+username=utilisateurtest     
+secret=1bonmotdepasse 
+context=test
+```
+On a rajouté l'utilisateur _utilisateurtest_ ayant pour mot de passe _1bonmotdepasse_ et un context _test_. On a attribué le numéro 500 à celui-ci.
+
+
+Le code `(conf_template)` défini des paramètres par défaut pour tout utilisateur. Si un des ces paramètres ne convient pas au nouvel utilisateur, modifier le directement dans le code de celui-ci. Par exemple : 
+```
+[500](conf_template)
+username=utilisateurtest     
+secret=1bonmotdepasse 
+context=test
+type=peer
+host=static
+```
+Dans cet exemple, le type a été changer en _peer_ (au lieu de _friend_) et l'host en _static_ (au lieu de _dynamic_).
+
+## Ajout d'une boite voicemail
+Rendez-vous dans le fichier `voicemail.conf` et rajouter du code qui respecte ce format : 
+```
+[NOM DU VOICEMAIL]
+NUMERO DE L'UTILISATEUR => CODE ACCES, NOM D'UTILISATEUR (le même que username dans user.conf)
+```
+Voici un exemple : 
+```
+[voicemail_direction]
+100 => 3461, directeur
+101 => 6134, secretaire
+```
+Regrouper tout les numéros d'une même service dans un même voicemail afin de faciliter la compréhension et l'utilisation du code. Par exemple, tous les utilisateurs de la direction sont dans `[voicemail_direction]`
+
+## Modifier le comportement d'un appel
+Rendez-vous dans le fichier `extension.conf` et rajouter du code qui respecte ce format : 
+```
+[CONTEXTE]
+exten => NUMERO APPELER, PRIORITE, ACTION, TIMEOUT)
+```
+Voici un exemple : 
+```
+[direction]
+exten => 100, 1, Dial(SIP/${EXTEN}, 30)
+exten => 100, 2, Voicemail(${EXTEN}@voicemail_direction)
+```
+Pour les utilisateur ayant le contexte _direction_, si on appel le numéro 100, son téléphone va sonner pendant 30 secondes et on attend qu'il répond. S'il ne réponds pas, on peut laisser un message sur sa boite voicemail
+
+A noter, que l'on peut prendre une range de numéro (ex: 100 à 150) au lieu d'un numéro unique. 
+La notation se fait ainsi : `_1[0-5]X` 
+   * _ : signal que ce n'est pas un numéro unique
+   * 1 : le numéro commence par 1
+   * [0-5] : le deuxième chiffre du numéro est 0, 1, 2, 3, 4 ou 5
+   * X : le dernier numéro est un chiffre de 0 à 9 (== [0-9])
