@@ -136,3 +136,7 @@ NB : si vous voulez garder le contenu des voicemail durant la mise à jour, sauv
 * Si vous n'avez pas accès à votre boite voicemail, vérifier que l'utilisateur soit bien associer à celle-ci et que le mot de passe a bien été configurer.
 
 * Assurez-vous que les ports utilisés par asterisk ne soient pas déjà pris.
+
+#### Sources
+https://www.ipphone-warehouse.com/blog/troubleshooting-asterisk-with-a-network-engineer-part-1/
+https://docs.docker.com/engine/reference/commandline/docker/
