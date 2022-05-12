@@ -73,7 +73,7 @@ Dans cet exemple, le type a été changer en _peer_ (au lieu de _friend_) et l'h
 Rendez-vous dans le fichier `voicemail.conf` et rajouter du code qui respecte ce format : 
 ```
 [NOM DU VOICEMAIL]
-NUMERO DE L'UTILISATEUR => CODE ACCES, NOM D'UTILISATEUR (le même que username dans user.conf)
+NUMERO DE LA BOITE => CODE ACCES, NOM D'UTILISATEUR (le même que username dans user.conf)
 ```
 Voici un exemple : 
 ```
@@ -81,6 +81,8 @@ Voici un exemple :
 100 => 3461, directeur
 101 => 6134, secretaire
 ```
+Pour associer une boite voicemail à un utilisateur, il faut rajouter le paramètre `mailbox=NUMERO DE LA BOITE` dans la configuration de l'utilisateur dans `user.conf`
+
 Regrouper tout les numéros d'une même service dans un même voicemail afin de faciliter la compréhension et l'utilisation du code. Par exemple, tous les utilisateurs de la direction sont dans `[voicemail_direction]`
 
 ## Modifier le comportement d'un appel
@@ -108,8 +110,29 @@ La notation se fait ainsi : `_1[0-5]X`
 
 1. Sauvegarder vos fichiers de configuration (`sip.conf, users.conf, extension.conf, voicemail.conf`).
 2. Rendez-vous en ligne de commande et tapez `apt-get update && sudo apt-get upgrade`
-3. Ensuite, tapez `apt-get install asterisk -y`
+3. Ensuite, taper `apt-get install asterisk -y`
 4. Remplacer les fichiers de configuration par défaut par ceux sauvegarder à l'étape 1.
+
 NB : si vous voulez garder le contenu des voicemail durant la mise à jour, sauvegarder le fichier `/var/spool/asterisk/voicemail/ ` 
 
 # Troubleshouting
+
+## Outils 
+
+* Consulter les logs d'asterisk qui se trouvent dans `/var/log/asterisk`. C'est le premier fichier à aller consulter afin de comprendre quel problème est survenu, où, quand et comment. Cette étape suffi dans la plupart du temps pour trouver un problème.
+
+* Utiliser le logiciel `WireShark`. Il permet de consulter les trafics sur un réseau et consulter les trames qui y passe. Ceci permettra d'analyser ce qu'asterisk envoi comme informations et s'assurer qu'elles sont celles qu'on a configurer et défini.
+
+* Rendez-vous en ligne de commande et tapez ces ceci : `asterisk -rvvv` puis `reload`. Ces commandes permettent de redémarrer asterisk.
+
+* Si vous travaillez avec un docker, vous pouvez consulter les logs de celui-ci à l'aide de la commande : `docker logs VOIP_image` 
+* Toujours avec un docker, vous pouvez le redémarrer avec la commande : `docker restart VOIP_image`
+* N'hésitez pas à reconstruire l'image du docker si des problèmes persistent avec celui-ci. Vous trouverez des explications [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-du-service-VOIP#conteneur-docker)
+
+## Problèmes courant
+* Un paramètre mal écrit peut conduire à des erreurs. ex : _tipe=friend_ au lieu de _type=friend_
+* La NAT du réseau (vérifier votre firewall).
+* L'hardware de votre réseau n'est pas compatible.
+* Si vous n'avez pas accès à votre boite voicemail, vérifier que l'utilisateur soit bien associer à celle-ci et que le mot de passe a bien été configurer.
+
+* Assurez-vous que les ports utilisés par asterisk ne soient pas déjà pris.
