@@ -63,45 +63,52 @@ threewaycalling=yes
 
 
 ; direction
-[100](conf_template)      ; numéro du l'utilisateur (cf. Dialplan)
-username=directeur        ; nom de l'utilisateur
-secret=@directeur@1234    ; mot de passe pour se connecté 
-context=direction         ; contexte de l'utilisateur
+[100](conf_template)
+username=directeur      ; username de cet user
+secret=@directeur@1234  ; MTP de cet user
+context=direction       ; défini le contexte de cet user
+mailbox=100             ; numéro de boite voicemail
 
 [101](conf_template)
 username=secretaire     
 secret=@secretaire@1234 
-context=direction       
+context=direction
+mailbox=101       
 
 
 ; commerciaux
 [200](conf_template)
 username=commercial1      
 secret=@commercial1@1234  
-context=commercial       
+context=commercial  
+mailbox=200    
 
 [201](conf_template)
 username=commercial2      
 secret=@commercial2@1234  
 context=commercial   
+mailbox=201
  
 
 ; comptabilité
 [300](conf_template)
-type=peer                  
+type=peer                   ; Sert à contacter le 1er compatble dispo => pas d'appel sortant
 username=comptabilitefixe    
 secret=@comptafixe@1234  
 context=compta
+mailbox=300
 
 [301](conf_template)
 username=comptabilite1     
 secret=@compta1@1234  
 context=compta
+mailbox=301
 
 [302](conf_template)
 username=comptabilite2     
 secret=@compta2@1234  
 context=compta
+mailbox=302
 
 
 ; atelier
@@ -109,6 +116,7 @@ context=compta
 username=atelier
 secret=@atelier@1234
 context=atelier
+mailbox=400
 ```
 
 ### Fichier voicemail.conf
