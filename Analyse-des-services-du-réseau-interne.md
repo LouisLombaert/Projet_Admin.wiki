@@ -39,7 +39,7 @@ Quelques autres solutions:
 * MariaDB: peu de mises a jour.
 * Oracle: cout élevé, versions gratuites peu interessantes, difficile a prendre en main.
 * PostgreSQLName: mauvaise documentation, difficile pour des débutants tel que nous.
-*MongoDB: choix le plus pertinent, ses défauts résident dans la consommation et la tradction en d autres languages ce qui nous impacte peu. mais MySQL à été gardé par choix de confort. 
+* MongoDB: choix le plus pertinent, ses défauts résident dans la consommation et la tradction en d autres languages ce qui nous impacte peu. mais MySQL à été gardé par choix de confort. 
 
 
 Pour ce qui concerne le site interne, nous avons choisi de partir sue le service web Apache. Il est régulièrement mis à jour ; il est open source, ce qui ; il est compatible avec Linux donc fonctionnera sur nos VPS ; son support et sa documentation sont conséquents et il supporte le PHP. Pour terminer, ce choix a été fait car nous nous sommes déjà familiarisé avec Apache durant le quadri 1. 
