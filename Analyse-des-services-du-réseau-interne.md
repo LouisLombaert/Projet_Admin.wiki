@@ -32,7 +32,15 @@ Nous listons également ci-dessous quelques raisons de pourquoi les autres solut
 * Unbound : il ne permet pas d'être un SOA, or notre système interne en possède un.
 * Cisco Network Registrar : ce système est propriétaire, ne supporte pas DNSSEC et n'a plus eu de mise à jour depuis 2016.
 
-Pour la DB SQL le choix obligatoire est MYSQL imposé par le site B2B et interne. Il a l avantage d'être compatible avec du PHP, d'être populaire et open source ce qui le rend très bien documenté. il fonctionne sous linux et windows donc marche sur nos VPS.
+Pour la DB SQL le choix obligatoire est MYSQL imposé par le site B2B et interne. Il a l avantage d'être compatible avec du PHP, d'être populaire et open source ce qui le rend très bien documenté. il fonctionne sous linux et windows donc marche sur nos VPS. Nous l'avons également plus pris en main que les autres.
+
+Quelques autres solutions:
+
+* MariaDB: peu de mises a jour.
+* Oracle: cout élevé, versions gratuites peu interessantes, difficile a prendre en main.
+* PostgreSQLName: mauvaise documentation, difficile pour des débutants tel que nous.
+*MongoDB: choix le plus pertinent, ses défauts résident dans la consommation et la tradction en d autres languages ce qui nous impacte peu. mais MySQL à été gardé par choix de confort. 
+
 
 Pour ce qui concerne le site interne, nous avons choisi de partir sue le service web Apache. Il est régulièrement mis à jour ; il est open source, ce qui ; il est compatible avec Linux donc fonctionnera sur nos VPS ; son support et sa documentation sont conséquents et il supporte le PHP. Pour terminer, ce choix a été fait car nous nous sommes déjà familiarisé avec Apache durant le quadri 1. 
 
@@ -49,7 +57,6 @@ Ci-dessous quelques raisons de pourquoi les autres solutions envisagées ont ét
 * SOA interne : 
   - peut faire des récursions
   - forward les requêtes vers le résolveur interne 
-  - autoritaire de la zone locale
 * resolver : 
   - doit gérer les requètes DNS des employés de l'entreprise
 * DB : 
