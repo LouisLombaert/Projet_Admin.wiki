@@ -42,7 +42,7 @@ service apache2 reload
 
 ServerName www.m1-4.ephec-ti.be
 
-ServerAlias www.m1-4.ephec-ti.be.
+ServerAlias www.m1-4.ephec-ti.be
 
 DocumentRoot /var/www/www.m1-4.ephec-ti.be./publichtml
 
@@ -50,7 +50,7 @@ DocumentRoot /var/www/www.m1-4.ephec-ti.be./publichtml
 
 ServerName b2b.m1-4.ephec-ti.be
 
-ServerAlias b2b.m1-4.ephec-ti.be.
+ServerAlias b2b.m1-4.ephec-ti.be
 
 DocumentRoot /var/www/b2b.m1-4.ephec-ti.be./publichtml
 
