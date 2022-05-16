@@ -56,4 +56,6 @@ DocumentRoot /var/www/b2b.m1-4.ephec-ti.be./publichtml
 
 # problème rencontrer
 
+La difficulté principale à été la coexistance de 2 sites sur le même container.
+
 actuellement le site est accessible uniquement par IP, l'url ne fonctionne pas. le problème ne vient pas du DNS qui semble bien configurer. le problème viendrait peut etre du fichier de configuration dû à un fou autour des préfixes www et b2b.
