@@ -53,12 +53,18 @@ Ci-dessous quelques raisons de pourquoi les autres solutions envisagées ont ét
 
 # Eléments de configuration
 
-* Installer BIND dans un container Docker 
+chaque élément est dans son propre container.
+
 * SOA interne : 
+  - installation de BIND
   - peut faire des récursions
   - forward les requêtes vers le résolveur interne 
+  - configurer: fichier de zone (mettre le nom de la zone a savoir trusted zone et le type) et named.conf pour qu ils contiennent les records.
 * resolver : 
+  - installation de BIND
+  - écoute le SOA interne sur le port 8001 du container du SOA
   - doit gérer les requètes DNS des employés de l'entreprise
+  - ecoute les requètes sur le port 53.
 * DB : 
   - doit communiquer avec les 3 serveurs web (B2B vitrine et local)
   - installer mysql sur docker via : docker pull mysql; docker run -d --name mysql-server -p 3306:3306 -e "MYSQL_ROOT_PASSWORD=..." mysql;
