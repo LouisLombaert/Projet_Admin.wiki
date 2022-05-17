@@ -1,5 +1,7 @@
 # création du container
 
+Dans un premier temp, il faut créer un container tournant sur linux et dont le port 80 est lié avec le port 80 du VPS.
+
 sudo docker pull ubuntu:latest  --> installe la dernière version de ubuntu
 
 sudo docker run -dti -p 80:80 --name webcontainer ubuntu  --> cree un container et lie les ports, nom webcontainer, distributeur ubuntu
@@ -7,6 +9,8 @@ sudo docker run -dti -p 80:80 --name webcontainer ubuntu  --> cree un container 
 sudo docker exec -it webcontainer bash --> entrer dans le container
 
 # création des fichiers html et conf
+
+Dans le container, il faut avant tout installer le service apache2 qui permettra d'avoir une base de fichier de configuration que l'on copiera et modifiera pour chacun des sites web. Pour la cohabitation, nous ferons 2 chemins dans /var/www/ dans lequel nous mettrons nos pages html, et 2 fichiers de conf dans /etc/apache2/sites-avalaible/ restant à leurs place cote à cote (l'emplacement est important pour permettre au service de fonctionner). Ces fichiers de conf seront une copie modifiée du fichier par défaut que nous modifierons pour y mettre les bonnes url (voir configuration). Il faudra ensuite "désactivé" la configuration par défaut et "activer" les 2 nouveaux (cohabitation possible). 
 
 apt-get update  --> mettre a jour
 
