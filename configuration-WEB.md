@@ -10,7 +10,7 @@ sudo docker exec -it webcontainer bash --> entrer dans le container
 
 # création des fichiers html et conf
 
-Dans le container, il faut avant tout installer le service apache2 qui permettra d'avoir une base de fichier de configuration que l'on copiera et modifiera pour chacun des sites web. Pour la cohabitation, nous ferons 2 chemins dans /var/www/ dans lequel nous mettrons nos pages html, et 2 fichiers de conf dans /etc/apache2/sites-avalaible/ restant à leurs place cote à cote (l'emplacement est important pour permettre au service de fonctionner). Ces fichiers de conf seront une copie modifiée du fichier par défaut que nous modifierons pour y mettre les bonnes url (voir configuration). Il faudra ensuite "désactivé" la configuration par défaut et "activer" les 2 nouveaux (cohabitation possible). 
+Dans le container, il faut avant tout installer le service apache2 qui permettra d'avoir une base de fichier de configuration que l'on copiera et modifiera pour chacun des sites web. Pour la cohabitation sur le même container, nous ferons 2 chemins à partir de /var/www/ dans lequel nous mettrons nos pages html. nous ferons également 2 fichiers de conf dans /etc/apache2/sites-avalaible/ restant à leurs place cote à cote (l'emplacement est important pour permettre au service de fonctionner). Ces fichiers de conf seront une copie modifiée du fichier par défaut que nous modifierons pour y mettre les bonnes urls et routes. (voir configuration). Il faudra ensuite "désactivé (rendre silencieux)" la configuration par défaut et "activer" les 2 nouveaux (cohabitation possible). 
 
 apt-get update  --> mettre a jour
 
