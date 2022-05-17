@@ -23,7 +23,7 @@
 # Service Web
 
 * [Analyse service Web](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-WEB)
-* [Etat des configurations du service B]
+* [Etat des configurations du service WEB](https://github.com/LouisLombaert/Projet_Admin/wiki/configuration-WEB)
 * [Documentation du service B]
 * [Sécurisation du service B]
 
