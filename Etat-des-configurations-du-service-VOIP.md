@@ -55,8 +55,12 @@ externip | Adresse IP du serveur en publique
 ##
 ### Fichier users.conf
 Ce fichier contient la configuration des utilisateurs du service. 
+
+* `[general]` défini des paramètres globaux pour les utilisateurs
+* ` [conf_template](!)` défini des paramètres redondant pour tout les utilisateurs 
+* `[100](conf_template)`défini les paramètres de l'utilisateur détenant le numéro 100. On lui applique également les paramètres définis dans `[conf_templates]`
 ##
-La programmation d'un utilisateur doit suivre ce format : 
+La programmation d'un utilisateur doit, au minimum, suivre ce format : 
 ```
 [NUMERO DE L'UTILISATEUR]
 username= NOM D'UTILISATEUR     
@@ -65,12 +69,13 @@ context= CONTEXTE DE L'UTILISATEUR
 
 AUTRES PARAMETRES
 ```
+
 ##
 ```
 [general]
 
-hasvoicemail=yes        ; Active les boites voicemail
-hassip=yes              ; active le SIP peer-to-peer
+hasvoicemail=yes       
+hassip=yes             
 callwaiting=yes         
 callwaitingcallerid=yes
 transfer=yes
@@ -82,26 +87,26 @@ pickupgroup=1
 nat=yes
 
 
-[conf_template](!)     ; Template de configuration des utilisateurs 
-host=dynamic           ; l'adresse IP est donné par l'utilisateur
-nat=yes                ; permet à Astérisk de se débrouiller avec la nat
-dtmfmode=rfc2833       ; Défini le format DTMF
-type=friend            ; type d'appel, dans ce cas entrant et sortant
+[conf_template](!)    
+host=dynamic          
+nat=yes               
+dtmfmode=rfc2833      
+type=friend           
 
           
-disallow=all           ; Désactive tout les codecs = algo d'encodage + décodage
-allow=ulaw             ; Codec pour Amérique du Nord et Japon
-allow=alaw             ; Codec pour le reste du monde
-allow=gsm              ; Codec pour les GSM
+disallow=all           
+allow=ulaw             
+allow=alaw             
+allow=gsm             
 
 
 hassip=yes          
-hasiax=no              ; Pas de IAX friend 
+hasiax=no             
 callwaiting = yes
 transfer=yes
 canpark=yes
 hasvoicemail=yes
-qualify=yes            ; Check si l'appareil est encore en ligne
+qualify=yes            
 threewaycalling=yes
 
 
@@ -110,10 +115,10 @@ threewaycalling=yes
 
 ; direction
 [100](conf_template)
-username=directeur      ; username de cet user
-secret=@directeur@1234  ; MTP de cet user
-context=direction       ; défini le contexte de cet user
-mailbox=100             ; numéro de boite voicemail
+username=directeur      
+secret=@directeur@1234  
+context=direction       
+mailbox=100            
 
 [101](conf_template)
 username=secretaire     
@@ -190,19 +195,29 @@ mailbox | Numéro de la boite voicemail
 ##
 
 ### Fichier voicemail.conf
+Ce fichier contient la configuration pour les boites voicemails.
 
+* `[general]` défini des paramètres globaux pour les boites.
+* `[NOM]` défini un nom pour un ensemble de boite. Dans notre cas, on s'en sert pour séparer les boites par services de l'entreprise. 
+
+##
+La programmation d'une boite doit, au minimum, suivre ce format : 
+```
+NUMERO DE LA BOITE => CODE PIN, USERNAME
+```
+##
 ```
 [general]
-maxmsg=100                    ; Nombre maximum de message sur une boite
-minmessage=2                  ; Durée minimum du message pour être sauvegarder
-maxsilence=1                  ; Temps de silence avant que le message soit considérer comme terminé
-maxlogins=3                   ; Nombre de tentatives de connexion
-saycid=no                     ; Ne dicte pas le numéro de l'appelant avant de jouer le message
+maxmsg=100                    
+minmessage=2                 
+maxsilence=1                  
+maxlogins=3                  
+saycid=no                    
 
 
-[voicemail_direction]         ; boite voicemail de la direction
-100 => 3461, directeur        ; boite de l'utilisateur 100
-101 => 6134, secretaire       ; boite de l'utilisateur 101
+[voicemail_direction]         
+100 => 3461, directeur        
+101 => 6134, secretaire       
 
 [voicemail_comercial]
 200 => 6794, commercial1
@@ -217,8 +232,28 @@ saycid=no                     ; Ne dicte pas le numéro de l'appelant avant de j
 400 => 4613, atelier
 ```
 
-### Fichier extension.conf
+Paramètres | But
+---------- | ---
+maxmsg | Nombre maximum de message que peut contenir une boite
+minmessage | Durée minimal du message pour être sauvegarder en seconde
+maxsilence | Temps de silence avant que le message soit considérer comme terminé en seconde
+maxlogins | Nombre de tentatives de connexion avant blocage
+saycid | Ne dicte pas le numéro de l'appelant avant de jouer le message
 
+##
+
+### Fichier extension.conf
+Ce fichier contient la gestion des appels. Ce fichier permet de définir comment Astérisk doit réagir en fonction du contexte de l'utilisateur et du numéro qu'il appel.
+
+* `[general]`défini des paramètres globaux pour les extensions
+* `[NOM]` est le nom du contexte et défini le traitement pour tout appel ayant celui-ci.
+
+##
+La programmation d'une extension dois, au minimum, suivre ce format : 
+``` 
+exten => NUMERO APPELE, PRIORITE, ACTION, (TIMEOUT)
+```
+## 
 ```
 [general]
 static=yes
@@ -298,6 +333,11 @@ exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
 [public]
 extens => _[1-4]XX, 1, Goto(direction, 101, 1)
 ```
+# Lancement d'Asterisk
+
+Une fois vos fichiers configurés et sauvegardés, vous pouvez lancer asterisk avec la commande `/etc/init.d/asterisk start`.
+
+Rendez-vous [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentation-du-service-VoIP#troubleshouting) en cas de problème(s).
 
 # Conteneur docker
 
