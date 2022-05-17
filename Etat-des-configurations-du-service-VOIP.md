@@ -1,31 +1,77 @@
-# Fichier de configurations
+# Installation d'Asterisk 
+
+1. Mettez à jour votre cache des dépôts à l'aide de la commande :`apt-get update`
+2. Installer Astérisk avec : `apt-get install asterisk -y`
+
+
+# Configurations d'Asterisk
+## Pour commencer 
+
+Les fichiers de configuration se situent dans `/etc/asterisk`. 
+
+Nous vous recommandons de faire une copie de chaque fichiers que vous comptez modifier. Par exemple, avant de modifier le fichier `sip.conf`, tapez cette commande : `cp /etc/asterisk/sip.conf /etc/asterisk/sip.conf.bak`. Celle-ci vous permettra de faire une backup du fichier en cas de problèmes.
+
+Des exemples de configuration sont également disponible dans le répertoire `src/router/asterisk/configs/`
+
+
+## Explication de la configuration
+
+Ci-dessous se trouve les 4 fichiers de configuration pour le projet de l'entreprise WoodyToys. D'autres fichiers existent mais ne sont pas nécessaire dans ce cadre.
+
+Les explications pour modifier les fichiers ci-dessous ainsi que pour la maintenance se trouvent [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentation-du-service-VoIP)
+##
+
 ### Fichier sip.conf
+Ce fichier contient la configuration globale d'Asterisk
+
 ```
 [general]
-context=public          ; Contexte par défaut d'un appel = contexte si l'appelant n'existe pas dans user.conf
-blindport=5060          ; Ecoute sur le port 5060 (port par défaut de SIP)
-srvlookup=yes           ; Utilise le DNS pour les appels sortant
-language=fr             ; Défini la langue
-allowguest=yes          ; Autorise les appels extérieur entrant
+context=public         
+bindport=5060        
+srvlookup=yes          
+language=fr            
+allowguest=yes          
 
 
-udpbindaddr=0.0.0.0     ; Ecoute sur toutes les interfaces pour des requête UDP
-tcpenable=no            ; Désactive le support TCP
+udpbindaddr=0.0.0.0     
+tcpenable=no            
 
 
-localnet=192.168.0.3    ; Adresse IP dans le réseau local
-externip=192.168.0.3    ; Adresse IP publique
+localnet=192.168.0.3    
+externip=192.168.0.3    
 ```
+Paramètre | But 
+--------- | ---  
+context   | Contexte d'un appel si l'appelant n'est pas un utilisateur connu
+bindport  | Port d'écoute de SIP 
+srvlookup | Autorise ou non les appels via nom DNS
+language  | Définis la langue utilisée
+allowguest | Autorise ou non les appels extérieur entrant
+udpbindaddr | Adresse IP de l'interface qui écoute les requêtes  UDP
+tcpenable | Active ou non le support TCP
+localnet | Adresse IP du serveur dans le réseau local
+externip | Adresse IP du serveur en publique
 
+##
 ### Fichier users.conf
+Ce fichier contient la configuration des utilisateurs du service. 
+##
+La programmation d'un utilisateur doit suivre ce format : 
+```
+[NUMERO DE L'UTILISATEUR]
+username= NOM D'UTILISATEUR     
+secret= MOT DE PASSE DE L'UTILISATEUR 
+context= CONTEXTE DE L'UTILISATEUR
 
+AUTRES PARAMETRES
+```
+##
 ```
 [general]
 
 hasvoicemail=yes        ; Active les boites voicemail
 hassip=yes              ; active le SIP peer-to-peer
 callwaiting=yes         
-threewaycalling=yes
 callwaitingcallerid=yes
 transfer=yes
 canpark=yes
@@ -118,6 +164,30 @@ secret=@atelier@1234
 context=atelier
 mailbox=400
 ```
+Paramètre | But 
+--------- | ---
+hasvoicemail | Active les boites voicemail
+hassip | Active le peer-to-peer de SIP
+callwaiting | Active ou non la mise en attente d'un appel
+callwaitingcallerid | Donne l'id de l'appelant à l'appelé si il y a eu une mise en attente
+transfer | Active ou non le transfert d'appel
+canpark | Active ou non la file d'attente des appels
+cancallforward | Active ou non la redirection des appels
+callgroup | Définis le groupe de l'appel
+pickupgroup | Définis le groupe pour répondre => si callgroup = pickupgroup -> on peut répondre à l'appel
+nat | Signal qu'il y a de la NAT dans le réseau
+host | Défini l'adresse IP de l'appareil de l'utilisateur => dynamic si elle n'est pas fixe
+dtmfmode | Défini le formart DTMF
+type | Défini le type de l'appel (sortant/entrant/les 2)
+disallow | Désactive un codec
+allow | Active un codec
+qualify | Permet de vérifier si un appareil est encore connecté
+username | nom d'utilisateur d'un utilisateur
+secret | Mot de passe pour se connecter à cet utilisateur
+context | Contexte de l'utilisateur
+mailbox | Numéro de la boite voicemail
+
+##
 
 ### Fichier voicemail.conf
 
