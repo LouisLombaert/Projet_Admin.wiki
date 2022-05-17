@@ -1,6 +1,6 @@
 # création du container
 
-Dans un premier temp, il faut créer un container tournant sur linux et dont le port 80 est lié avec le port 80 du VPS.
+Dans un premier temp, il faut créer un container tournant sur linux (le distributeur UBUNTU fonctionne très bien) et dont le port 80 du container est lié avec le port 80 du VPS. L'installation de docker sur le VPS est considéré faites au préalable.
 
 sudo docker pull ubuntu:latest  --> installe la dernière version de ubuntu
 
