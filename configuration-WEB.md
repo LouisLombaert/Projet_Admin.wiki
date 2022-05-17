@@ -2,11 +2,11 @@
 
 Dans un premier temp, il faut créer un container tournant sur linux (le distributeur UBUNTU fonctionne très bien) et dont le port 80 du container est lié avec le port 80 du VPS. L'installation de docker sur le VPS est considéré faites au préalable.
 
-**sudo docker pull ubuntu:latest**------------------------------> installe la dernière version de ubuntu
+**sudo docker pull ubuntu:latest**                            --> installe la dernière version de ubuntu
 
-**sudo docker run -dti -p 80:80 --name webcontainer ubuntu**----> cree un container et lie les ports, nom webcontainer, distributeur ubuntu
+**sudo docker run -dti -p 80:80 --name webcontainer ubuntu**  --> cree un container et lie les ports, nom webcontainer, distributeur ubuntu
 
-**sudo docker exec -it webcontainer bash**----------------------> entrer dans le container
+**sudo docker exec -it webcontainer bash**                    --> entrer dans le container
 
 # création des fichiers html et conf
 
