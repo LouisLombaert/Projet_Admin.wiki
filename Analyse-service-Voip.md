@@ -60,4 +60,31 @@ configurer les contextes: les utilisateurs faisant partie d’un contexte peuven
 configurer la boîte vocale
 
 
+# Table d'adressage des numéros
+Chaque service dispose de 90 numéros (de X00 à X89) et 10 numéros de voicemail (de x90 à x99). Le X correspond à un numéro de 1 à 9 et est identique pour tout les utilisateurs dans un même service. Si un service à besoins de plus de 90 numéros, il y a moyen de prendre chez ceux destinés aux boites voicemail tant qu'il sont non-utilisés. Si cela ne suffit toujours pas, l'adressage actuel ne fonctionnera pas.
+
+Service | Poste | Numéro  
+------- | ----- | ------
+Direction | ---------- | 100 -> 189 
+Direction |  directeur | 100
+Direction | secrétaire | 101
+Voicemail_direction | ---------- | 190
+--------- | ---------- | ---
+Commercial | ---------- | 200 -> 289
+Commercial | commercial1 | 200
+Commercial | commercial2 | 201
+Voicemail_commercial | ---------- | 290
+--------- | ---------- | ---
+Compta | ---------- | 300 -> 390
+Compta | comptabilitefixe | 300
+Compta | comptabilite1 | 301
+Compta | comptabilite2 | 302
+Voicemail_compta | ---------- | 390
+--------- | ---------- | ---
+Atelier | ---------- | 400 -> 490
+Atelier | atelier | 400
+Voicemail_atelier | ---------- | 490
+
+
+
 
