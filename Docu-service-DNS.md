@@ -17,10 +17,10 @@ Les services dns, mail, web, b2b, voip ont tous un record A pointant vers l’ad
 ## Ajouter une zone
 Exemple de déclaration d’une nouvelle zone (dans named.conf):
 
-   zone “exemple.com”   IN{
-      type master;
-      file “/etc/bind/db.example.com”
-   }
+    zone “exemple.com”   IN{
+       type master;
+       file “/etc/bind/db.example.com”
+    }
 
 exemple.com est le nom de notre zone 
 Ici le type de la zone est master, voici la description des différents types de zones possible:
@@ -33,16 +33,16 @@ Il faut préciser le chemin d'accès du fichier de zone dans file.
 
 Il nous faudra également créer un fichier de zone contenant les ressources records pour nos serveurs.
 
-   $TTL    604800
-   @       IN      SOA     ns.exemple.com exemple.com. (
+    $TTL    604800
+    @       IN      SOA     ns.exemple.com exemple.com. (
                               1         ; Serial
                          604800         ; Refresh
                           86400         ; Retry
                         2419200         ; Expire
                          604800 )       ; Negative Cache TTL
-   ;
-           IN      NS      ns.exemple.com      ;nom de notre name server
-   ns      IN      A       176.96.231.205       ;addresse du name server
+    ;
+            IN      NS      ns.exemple.com      ;nom de notre name server
+    ns      IN      A       176.96.231.205       ;addresse du name server
 
 Ceci est un fichier de zone minimaliste, les records NS et A (pointant vers notre name server) sont obligatoires. On peut ensuite rajouter les records en fonction des serveurs présents dans la zone. Attention, à chaque modification, il faut incrémenter le Sérial de 1.
 
@@ -51,11 +51,11 @@ Ceci est un fichier de zone minimaliste, les records NS et A (pointant vers notr
 Dans db4.ephec-ti:
 Si on veut ajouter un serveur dans notre zone, on ajoute au moins un record A (ou AAAA si ipv6), éventuellement un CNAME si on veut lui donner un alias.
 
-   server1         A         10.1.2.5       //on ajoute le serveur server1 avec l’addresse IP                                                                                                                                                          
+    server1         A         10.1.2.5       //on ajoute le serveur server1 avec l’addresse IP                                                                                                                                                          
                                                     //10.1.2.5 -> joignable via server1.m1-4.ephec-ti.be
-   alias             CNAME server1     //alias est un CNAME de serveur1->                                       alias.m1-4.ephec-ti.be
+    alias             CNAME server1     //alias est un CNAME de serveur1-> alias.m1-4.ephec-ti.be
 
-   server1         AAAA  2001:db8::3     //exemple d'adresse ipv6 pour le serveur1
+    server1         AAAA  2001:db8::3     //exemple d'adresse ipv6 pour le serveur1
 
 ## Ajouter/changer un serveur mail
 
@@ -70,8 +70,8 @@ Ici, on ajoute le serveur mail2. Les nombres 10 et 20 indiquent la préférence,
 
 Ajouter un record CNAME pointant vers le nom du serveur
 
-   alias             CNAME server1     //alias est un CNAME de serveur1->                                       
-   alias.m1-4.ephec-ti.be
+    alias             CNAME server1     //alias est un CNAME de serveur1->                                       
+    alias.m1-4.ephec-ti.be
 
 ## Supprimer un alias à un serveur
 
@@ -81,37 +81,37 @@ Supprimer un record CNAME implique qu’il ne sera plus joignable par cette alia
 
 instaler la dernière version de bind9:
 
-   yum install -y bind*
+    yum install -y bind*
 
 Dans named.conf, dans option, vérifier si cette ligne existe:
 
-   dns-sec validation auto; 
+    dns-sec validation auto; 
 
 Redémarrer bind9: 
 
-   sudo service bind9 restart
+    sudo service bind9 restart
 
 ## Troubleshooting
 
 Vous pouvez tester la disponibilité du serveur grâce à cette commande:
 
-   dig @DNS_SERVER_IP HOSTNAME ou bien nslookup HOSTNAME DNS_SERVER_IP
+    dig @DNS_SERVER_IP HOSTNAME ou bien nslookup HOSTNAME DNS_SERVER_IP
 
 tester la syntaxe:
 
-   named-checkconf /etc/bind/named.conf -> tester named.conf
-   named-checkzone ZONE ZONE_FILE  -> tester fichier de zone
+    named-checkconf /etc/bind/named.conf -> tester named.conf
+    named-checkzone ZONE ZONE_FILE  -> tester fichier de zone
 
 
 Utiliser wireshark pour vérifier le trafic réseau et donc que bind renvoi les bonnes info.
 Consulter les log: /var/log/syslog.
 logs docker:
 
-   docker logs <id du conteneur> -> retrouver l’id du conteneur: sudo docker ps
+    docker logs <id du conteneur> -> retrouver l’id du conteneur: sudo docker ps
 
 Si vous utiliser docker: n'hésitez pas à redémarrer votre conteneur:
 
-docker rester <id du conteneur>
+   docker restart <id du conteneur>
 
 Recréer votre image (depuis le répertoire où se situent les fichiers de config) puis un conteneur: [lien vers état config]
 
