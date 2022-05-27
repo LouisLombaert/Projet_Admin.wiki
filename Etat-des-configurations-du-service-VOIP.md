@@ -353,3 +353,14 @@ Une fois l'image construite tapez cette commande:
 
 ### Lancer le conteneur
 `docker start VOIP_image`
+
+# Sources
+https://www.voip-info.org/asterisk-config-extensionsconf/
+
+https://www.networklab.fr/configuration-basique-dasterisk/
+
+http://www.asteriskdocs.org/en/2nd_Edition/asterisk-book-html-chunk/asterisk-APP-D-SECT-41.html
+
+https://wiki.asterisk.org/wiki/display/AST/Configuring+Voice+Mail+Boxes
+
+https://www.networklab.fr/configuration-basique-dasterisk/
