@@ -31,7 +31,7 @@
 # Service Internes
 
 * [Analyse service interne](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-des-services-du-r%C3%A9seau-interne)
-* [Etat des configurations du service B]
+* [Etat des configurations du service B]5https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-service-interne°
 * [Documentation du service B]
 * [Sécurisation du service B]
 
