@@ -112,7 +112,7 @@ Si vous utiliser docker: n'hésitez pas à redémarrer votre conteneur:
 
    docker restart <id du conteneur>
 
-Recréer votre image (depuis le répertoire où se situent les fichiers de config) puis un conteneur: [lien vers état config]
+Recréer votre image (depuis le répertoire où se situent les fichiers de config) puis un conteneur: [lien vers état config](https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-du-service-dns#Dockerfile)
 
 ## Erreurs Fréquentes
 
