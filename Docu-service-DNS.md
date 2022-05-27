@@ -53,7 +53,7 @@ Si on veut ajouter un serveur dans notre zone, on ajoute au moins un record A (o
 
     server1         A         10.1.2.5       //on ajoute le serveur server1 avec l’addresse IP                                                                                                                                                          
                                                     //10.1.2.5 -> joignable via server1.m1-4.ephec-ti.be
-    alias             CNAME server1     //alias est un CNAME de serveur1-> alias.m1-4.ephec-ti.be
+    alias             CNAME server1     //alias est un CNAME de serveur1-> joignable via l'adresse alias.m1-4.ephec-ti.be
 
     server1         AAAA  2001:db8::3     //exemple d'adresse ipv6 pour le serveur1
 
@@ -70,8 +70,7 @@ Ici, on ajoute le serveur mail2. Les nombres 10 et 20 indiquent la préférence,
 
 Ajouter un record CNAME pointant vers le nom du serveur
 
-    alias             CNAME server1     //alias est un CNAME de serveur1->                                       
-    alias.m1-4.ephec-ti.be
+    alias             CNAME server1     //alias est un CNAME de serveur1-> joignable via l'adresse alias.m1-4.ephec-ti.be
 
 ## Supprimer un alias à un serveur
 
