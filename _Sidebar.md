@@ -6,7 +6,7 @@
 # Prototype
 
 * [Analyse et schéma](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-prototype)
-* [Configuration](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Configuration)
+* [Configuration](https://github.com/LouisLombaert/Projet_Admin/wiki/Configuration)
 * [Documentation](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation)
 * [Sécurisation](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/S%C3%A9curisation)
 * [Monitoring (ex. de comp. avancée)](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Monitoring-%28ex.-de-comp.-avanc%C3%A9e%29)
