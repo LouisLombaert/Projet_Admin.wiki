@@ -42,7 +42,7 @@ configuration pour le site vitrine
 
 ---------------------------------------
 
-configuration pour le site
+configuration pour le site B2B
 
 |lignes ajoutées |explication|
 |------|--------|
