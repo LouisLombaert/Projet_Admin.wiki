@@ -9,7 +9,7 @@
 Analyse       | Arnaud (2*) | Arnaud (3*) |    Thomas (2*)    | Louis (3*)  | Louis (2*)  | Thomas (3*)
 Configuration | Louis (2*)  | Thomas (2*) |    Louis (3*)     | Thomas (3*) | Arnaud (3*) | Arnaud (2*)
 Documentation | Louis (2*)  | Thomas (3*) |    Louis (3*)     | Arnaud (3*) | Arnaud (2*) | Thomas (2*)
-Sécurisation  |     (2*)    |    (3*)     |        (2*)       |     (3*)    |     (2*)    |    (3*)
+Sécurisation  | Arnaud (2*) |    (3*)     |        (2*)       |     (3*)    |     (2*)    | Arnaud (3*)
  
 # Ressources
 
