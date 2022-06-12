@@ -8,7 +8,6 @@
  
        recursion yes;
        allow-query {
-           ;;176.96.231.205; ;; juste résolveur ? ou bien uniquement trusted zone
            192.168.1.0/24;
            192.168.1.0/27;
            192.168.1.32/27;
@@ -22,7 +21,7 @@
        allow-transfer {none;};
     };
 
-Ici, on ajoute ces options. contrairement au soa externe, on autorise la récursion (car les requettes sont relayés par le résolveur) On autorise les requêtes venant des sous-réseaux de notre réseau interne. 
+Ici, on ajoute ces options. contrairement au soa externe, on autorise la récursion (car les requettes sont relayés par le résolveur) On autorise les requêtes venant des sous-réseaux de notre réseau interne. Si l'on veut ajouter/modifier/supprimer un des sous réseaux (modifier son adresse ip) il est important de modifier l'option "allow-query". 
 
     zone "local.m1-4.ephec-ti.be" {
        type master;
@@ -57,7 +56,7 @@ On définit la zone maitre et on précise le fichier de zone
 
 
 Notre domaine est: local.m1-4.ephec-ti.be
-Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour le serveur web + 2 CNAME vers ce même serveur (web et intranet)
+Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour le serveur web + 2 CNAME vers ce même serveur (web et intranet). On peut modifier ce fichier si on est amener à modifier la structure de notre réseaux interne (les adresses ips des serveurs web, ...). 
 
 
 
@@ -83,9 +82,6 @@ Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour 
               }
               forwarders{
                    8.8.8.8;
-       
-                  ;176.96.231.205; ;;?
-                 ;; secretaire ?
               }
               allow-transfer {none;};
      };
@@ -108,7 +104,7 @@ ici on forward les requêtes lorsque la résolution à échouer
  
 
 
-Deux zone forward: la zone interne (redirigée vers le soa interne) et la zone externe (redirigée vers le soa externe).
+Deux zone forward: la zone interne (redirigée vers le soa interne) et la zone externe (redirigée vers le soa externe). Si notre nom de domaine est modifié, le nom de la zone change également, il faut donc modifier la nom des zones dans le résolveur (également dans le soa).
 
 
 
@@ -121,34 +117,20 @@ Deux zone forward: la zone interne (redirigée vers le soa interne) et la zone e
         # match this virtual host. For the default virtual host (this file) this
         # value is not decisive as it is used as a last resort host regardless.
         # However, you must set it for any further virtual host explicitly.
-        #ServerName www.example.com
  
         ServerAdmin webmaster@localhost
         ServerName www.local.m1-4.ephec-ti.be
         ServerAlias www.local.m1-4.ephec-ti.be
         DocumentRoot /var/www/html
  
-        # Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
-        # error, crit, alert, emerg.
-        # It is also possible to configure the loglevel for particular
-        # modules, e.g.
-        #LogLevel info ssl:warn
  
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
- 
-        # For most configuration files from conf-available/, which are
-        # enabled or disabled at a global level, it is possible to
-        # include a line for only one particular virtual host. For example the
-        # following line enables the CGI configuration for this host only
-        # after it has been globally disabled with "a2disconf".
-        #Include conf-available/serve-cgi-bin.conf
     </VirtualHost>
  
-    # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
  
 
-Notre serveur à comme nom www.local.m1-4.ephec-ti.be
+Notre serveur à comme nom www.local.m1-4.ephec-ti.be. les logs sont également précisés.
 
 Fichier docker compose:
     version: "3.9"  # optional since v1.27.0
@@ -290,7 +272,7 @@ Fichier docker compose:
             - subnet: 192.168.1.160/27
               gateway: 192.168.1.161
 
-Pour chaque service, on précise le dossier du service, les fichiers de configuration ainsi que le Dockerfile. On donne également un nom au conteneur qui sera créé. On définit également tous les sous-réseau, et on leur attribue à chacun un Dockerfile.
+Pour chaque service, on précise le dossier du service, les fichiers de configuration ainsi que le Dockerfile. On donne également un nom au conteneur qui sera créé. On définit également tous les sous-réseau, et on leur attribue à chacun un Dockerfile. Si on modifie l'addresse ip d'un des sous-réseaux, il faut le modifier dans le fichier docker-compose.
 
 Commandes:
 lancer le fichier docker-compose et les conteneurs:
