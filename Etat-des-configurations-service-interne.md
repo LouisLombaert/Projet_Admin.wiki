@@ -30,7 +30,7 @@ Ici, on ajoute ces options. On écoute sur toutes les interfaces et ips (listen-
        file "/etc/bind/db.local.ephec-ti";
     };
 
-On définit la zone maitre et on précise le fichier de zone
+On définit la zone maitre (master): "local.m1-4.ephec-ti.be". On précise le fichier de zone: "/etc/bind/db.local.ephec-ti".
 
 
 
