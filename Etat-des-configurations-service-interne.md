@@ -1,3 +1,5 @@
+Nous devons configurer trois serveurs pour la zone interne: le serveur de nom (SOA) pour lequel il faut configurer deux fichier: named.conf et db.local.ephec-ti.be, le résolveur (fichier named.conf) et le serveur web.
+
 ## SOA: 
 ### named.conf
 
@@ -110,13 +112,6 @@ Deux zone forward: la zone interne (redirigée vers le soa interne) et la zone e
 
 ## config web:
     <VirtualHost *:80>
-        # The ServerName directive sets the request scheme, hostname and port that
-        # the server uses to identify itself. This is used when creating
-        # redirection URLs. In the context of virtual hosts, the ServerName
-        # specifies what hostname must appear in the request's Host: header to
-        # match this virtual host. For the default virtual host (this file) this
-        # value is not decisive as it is used as a last resort host regardless.
-        # However, you must set it for any further virtual host explicitly.
  
         ServerAdmin webmaster@localhost
         ServerName www.local.m1-4.ephec-ti.be
