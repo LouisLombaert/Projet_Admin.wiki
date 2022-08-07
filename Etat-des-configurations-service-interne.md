@@ -23,7 +23,7 @@ Nous devons configurer trois serveurs pour la zone interne: le serveur de nom (S
        allow-transfer {none;};
     };
 
-Ici, on ajoute ces options. contrairement au soa externe, on autorise la récursion (car les requettes sont relayés par le résolveur) On autorise les requêtes venant des sous-réseaux de notre réseau interne. Si l'on veut ajouter/modifier/supprimer un des sous réseaux (modifier son adresse ip) il est important de modifier l'option "allow-query". 
+Ici, on ajoute ces options. contrairement au soa externe, on autorise la récursion (car les requettes sont relayés par le résolveur) On autorise les requêtes venant des sous-réseaux de notre réseau interne. L'option "allow-query" précise tout nos sous réseaux. Si l'on veut ajouter/modifier/supprimer un des sous réseaux (modifier son adresse ip) il est important de la modifier. 
 
     zone "local.m1-4.ephec-ti.be" {
        type master;
