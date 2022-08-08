@@ -57,8 +57,8 @@ On définit la zone maitre (master): "local.m1-4.ephec-ti.be". On précise le fi
     intranet  IN    CNAME   www
 
 
-Notre domaine est: local.m1-4.ephec-ti.be
-Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour le serveur web + 2 CNAME vers ce même serveur (web et intranet). On peut modifier ce fichier si on est amener à modifier la structure de notre réseaux interne (les adresses ips des serveurs web, ...). 
+Notre domaine est: local.m1-4.ephec-ti.be, l'adresse mail de l’admin est [l.lombaert@students.ephec.be](mailto:l.lombaert@students.ephec.be).
+Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour le serveur web + 2 CNAME vers ce même serveur (web et intranet). On peut modifier ce fichier si on est amener à modifier la structure de notre réseaux interne (les adresses ips des serveurs web, ...). Le serial doit être incrémenté à chaque modification du fichier. 
 
 
 
@@ -89,7 +89,7 @@ Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour 
      };
    
 
-ici on forward les requêtes lorsque la résolution à échouer
+Modification par rapport au SOA: on forward les requêtes lorsque la résolution à échouer. Pour le reste, la configuration est identique à celle du SOA.
 
 
     zone "local.m1-4.ephec-ti.be" {
@@ -125,7 +125,7 @@ Deux zone forward: la zone interne (redirigée vers le soa interne) et la zone e
  
  
 
-Notre serveur à comme nom www.local.m1-4.ephec-ti.be. les logs sont également précisés.
+Deux lignes importante que nous avons ajoutés: ServeurName (le nom du serveur), DocumentRoot (le dossier du container qui doit être "envoyé" à l'appel de l'URL). Notre serveur à comme nom www.local.m1-4.ephec-ti.be. les logs sont également précisés. Il est également possible de donner un alias au serveur (ServerAlias).
 
 Fichier docker compose:
     version: "3.9"  # optional since v1.27.0
