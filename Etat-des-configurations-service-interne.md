@@ -269,7 +269,12 @@ Fichier docker compose:
 
 Pour chaque service, on précise le dossier du service, les fichiers de configuration ainsi que le Dockerfile. On donne également un nom au conteneur qui sera créé. On définit également tous les sous-réseau, et on leur attribue à chacun un Dockerfile. Si on modifie l'addresse ip d'un des sous-réseaux, il faut le modifier dans le fichier docker-compose.
 
-Commandes:
+### Commandes:
+
+Installer docker-compose:
+
+        sudo apt install docker-compose
+
 lancer le fichier docker-compose et les conteneurs:
 
 	docker-compose up -d
