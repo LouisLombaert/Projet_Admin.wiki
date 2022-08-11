@@ -89,7 +89,7 @@ Nous définissons deux record (obligatoiresl) pour notre ns, + un record A pour 
      };
    
 
-Modification par rapport au SOA: on forward les requêtes lorsque la résolution à échouer. Pour le reste, la configuration est identique à celle du SOA.
+Modification par rapport au SOA: on forward les requêtes lorsque la résolution à échouer (ligne “forwarders: {8.8.8.8}”). Pour le reste, la configuration est identique à celle du SOA.
 
 
     zone "local.m1-4.ephec-ti.be" {
