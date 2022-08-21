@@ -101,3 +101,36 @@ Par exemple :
 DELETE FROM 'virtual_aliases'
 WHERE source='arnaud@test.com' AND destination='thomas@test.com';
 ```
+
+# Mise à jour de Postfix
+1. Mettre à jour le conteneur ou la machine hôte : 
+```bash
+sudo apt update
+sudo apt upgrade
+```
+2. Mettre à jour Postfix
+```bash
+sudo apt upgrade postfix postfix-mysql
+```
+
+# Mise à jour de Dovecot
+1. Mettre à jour le conteneur ou la machine hôte : 
+```bash
+sudo apt update
+sudo apt upgrade
+```
+2. Mettre à jour Dovecot
+```bash
+sudo apt upgrade dovecot-core dovecot-imapd dovecot-mysql dovecot-pop3d
+```
+
+# Mise à jour de MySQL
+1. Mettre à jour le conteneur ou la machine hôte : 
+```bash
+sudo apt update
+sudo apt upgrade
+```
+2. Mettre à jour MySQL
+```bash
+sudo apt upgrade mysql-server
+```
