@@ -40,7 +40,7 @@
 
 * [Analyse service Mail](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-service-mail)
 * [Etat des configurations du service B]
-* [Documentation du service B]
+* [Documentation du service Mail](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentation-du-service-mail)
 * [Sécurisation du service B]
 
 
