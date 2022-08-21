@@ -51,10 +51,79 @@
 * Réflexion
 * Fast Flux
 
-# Choix des contre-mesures et justification
+# Choix des contre-mesures
+## DNSSEC
+Ce tuto se base sur [celui-ci](https://wiki.hutit.fr/capharnaum/bind-dnssec)
+### Mise en place de rng-tools (optionnel) : 
 
+L'outil n'est pas obligatoire mais il permet de gagner du temps lors de la génération des clés pour DNSSEC
+1. Installation 
+```bash
+apt-get install rng-tools
+```
 
+2. Ajouter ceci dans le fichier `/etc/default/rng-tools`
+```bash
+HRNGDEVICE=/dev/urandom
+RNGDOPTIONS="-W 80% -t 20"
+```
 
+3. Lancer le service
+```bash
+/etc/init.d/rng-tools start
+```
+
+### Mise en place du DNSSEC
+NB : Remplacer la nom de zone m1-4.ephec-ti.be par le votre si vous modifier les configurations pour votre propre usage.
+
+1. Génération de la clé KSK 
+```bash
+dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE m1-4.ephec-ti.be
+```
+
+2. Génération de la clé ZSK
+```bash
+dnssec-keygen -a RSASHA256 -b 2048 -n ZONE m1-4.ephec-ti.be
+```
+
+3. Vérification des permissions sur les clés privées .private (`chmod 600`)
+```bash
+ls -la /etc/bind/keys
+```
+
+4. Importer les clés dans le fichier de zone
+Dans le fichier de la zone m1-4.ephec-ti.be (`cd /etc/bind/db.ephec-ti`), ajouté ceci en dessous du champ SOA
+```bash
+$INCLUDE "/etc/bind/keys/m1-4.ephec-ti.be.zsk.key" ;
+$INCLUDE "/etc/bind/keys/m1-4.ephec-ti.be.ksk.key" ;
+```
+
+5. Signer le fichier de zone
+Rendez-vous dans le dossier contenant les clés (`cd /etc/bind/keys`) et tapez ceci pour créer un nouveau fichier de zone signé
+```bash
+dnssec-signzone -e20170320030000 -t -g -k m1-4.ephec-ti.be.ksk.key -o m1-4.ephec-ti.be ../db.ephec-ti m1-4.ephec-ti.be.zsk.key
+```
+
+6. Modification du fichier de zone et dernière vérification
+
+* Dans le fichier named.conf (`/etc/bind/named.conf`), dans `zone "m1-4.ephec-ti.be" `, remplacer le ligne `file "/etc/bind/db.ephec-ti"` par ` file "/etc/bind/db.ephec-ti.signed"`  
+
+* Vérifier également que `option` contient bien ceci 
+```bash
+dnssec-enable yes;
+dnssec-validation yes;
+dnssec-lookaside auto;
+```
+
+7. Redémarrer le service bind 
+```bash 
+systemctl restart bind9.service
+```
+
+8. Tester le fonctionnement du DNS
+```
+dig +short DNSKEY m1-4.ephec-ti.be
+```
 
 # Sources 
 
