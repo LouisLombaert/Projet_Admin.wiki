@@ -134,3 +134,9 @@ sudo apt upgrade
 ```bash
 sudo apt upgrade mysql-server
 ```
+
+# Troubleshouting
+
+## Outils 
+
+* Consulter les log. Ce sont les premiers fichiers à aller consulter afin de comprendre quel problème est survenu, où, quand et comment. Cette étape suffi dans la plupart du temps pour trouver un problème. Vous trouverez les logs de Postfix à `/var/log/postfix.log`; ceux de Dovecot à `/var/log/dovecot.log` et ceux de MySQL à  `/var/log/mysql.log
