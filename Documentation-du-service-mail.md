@@ -140,4 +140,13 @@ sudo apt upgrade mysql-server
 ## Outils 
 
 * Consulter les log. Ce sont les premiers fichiers à aller consulter afin de comprendre quel problème est survenu, où, quand et comment. Cette étape suffi dans la plupart du temps pour trouver un problème. Vous trouverez les logs de Postfix à `/var/log/postfix.log`, ceux de Dovecot à `/var/log/dovecot.log` et ceux de MySQL à  `/var/log/mysql.log`
+* La commande `#mailq`permet de checker la file d'attente de Postfix
+* Vérifier les connexions avec la commande `netstat`
+* Vous pouvez connaitre l'état d'un service avec la commande `service NOM_SERVICE status`
 
+## Erreurs fréquentes
+
+* Le firewall bloque les ports du service mail
+* Le service utilise le mauvais schéma de la base de donnée
+* Fautes de frappes lors de l'ajout ou la suppression en base de donnée
+* Un des 3 services ne tourne pas
