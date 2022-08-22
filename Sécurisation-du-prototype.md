@@ -102,7 +102,9 @@ sudo ufw allow XX #Ouvre le port XX
 ```
 sudo ufw status verbose
 ```
-  
+ 
+## SSH
+
 
 # Identification des risques résiduels
 
