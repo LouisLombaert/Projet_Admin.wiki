@@ -21,7 +21,7 @@ Sécurisation  | Arnaud (2*) |    (3*)     |        (2*)       |     (3*)    |  
 * [Analyse et schéma](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-prototype)
 * [Configuration](https://github.com/LouisLombaert/Projet_Admin/wiki/Configuration)
 * [Documentation](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Documentation)
-* [Sécurisation](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/S%C3%A9curisation)
+* [Sécurisation](https://github.com/LouisLombaert/Projet_Admin/wiki/S%C3%A9curisation-du-prototype)
 * [Monitoring (ex. de comp. avancée)](https://github.com/vvandenschrieck/template-wiki-admin-II/wiki/Monitoring-%28ex.-de-comp.-avanc%C3%A9e%29)
 
 
