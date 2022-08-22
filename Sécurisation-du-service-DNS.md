@@ -43,14 +43,6 @@
    1. Augmenter le nombre de clients récursifs 
    2. Restreindre les requêtes récursives pour chaque serveur, en plus de restreindre les requêtes par zone.
 
-# Identification des risques résiduels 
-
-* Ransomware
-* Malware 
-* Tunnel DNS
-* Réflexion
-* Fast Flux
-
 # Choix des contre-mesures et justification
 ## DNSSEC
 Ce tuto se base sur [celui-ci](https://wiki.hutit.fr/capharnaum/bind-dnssec)
@@ -124,6 +116,16 @@ systemctl restart bind9.service
 ```
 dig +short DNSKEY m1-4.ephec-ti.be
 ```
+
+
+# Identification des risques résiduels 
+
+* Ransomware
+* Malware 
+* Tunnel DNS
+* Réflexion
+* Fast Flux
+
 
 # Sources 
 
