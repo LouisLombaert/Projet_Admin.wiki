@@ -55,14 +55,54 @@ Fail2Ban est un service de sécurité qui cherche les tentatives répétées de 
 
 ### Mise en place 
 
-1. Installer Fail2Ban : `apt install fail2ban`
+1. Installer Fail2Ban : 
+```
+apt install fail2ban
+```
 2. Démarrer le service et créer un démarrage automatique : 
 ```bash
 systemctl start fail2ban 
 systemctl enable fail2ban
 ```
-3. Vérifier le bon fonctionnement du service : `systemctl status fail2ban
+3. Vérifier le bon fonctionnement du service : 
+```
+systemctl status fail2ban
+``` 
+4. Ajouter la configuration suivante dans `/etc/fail2ban/jail.d/custom.conf` : 
+```
+A VENIR
+```
+5. Redémarrer le service : 
+```
+systemctl restart fail2ban
+```
+6. Vérifier que votre configuration a bien été appliqué : 
+```
+sudo fail2ban-client status
+```
 
+## UFW 
+
+UFW ou Uncomplicated Firewall est un pare feu facile d'utilisation qui est préinstaller sur Ubuntu. Celui-ci nous sera utile pour bloquer tout les ports inutilisé du VPS. 
+
+### Mise en place 
+
+1. Activer UFW : 
+```bash
+sudo ufw enable
+```
+2. Configuration : 
+```bash 
+sudo ufw default deny incoming #Bloque par défaut les connexions entrantes 
+sudo ufw default allow outgoing #Autorise par défaut les connexions sortantes
+sudo ufw allow XX #Ouvre le port XX
+```
+
+3. Vérifier votre configuration : 
+```
+sudo ufw status verbose
+```
+  
 
 # Identification des risques résiduels
 
