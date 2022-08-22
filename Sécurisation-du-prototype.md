@@ -23,8 +23,46 @@ Cette attaque consiste à injecter un programme malveillant sur la machine cible
 
 # Contre-mesures contrant les risques identifiés
 
+* Attaque par brute force ou dictionnaire : 
+
+  * S'assurer de la mise en place de mot de passe fort, c'est-à-dire comportant au moins des majuscules, des minuscules, des chiffres et n'étant pas un simple mot.
+  * Bloquer la connexion après un certains nombres de tentatives de connexions 
+  * Mettre en place une politique de renouvèlement des mots de passe tout les X temps
+  * Mise en place de connexion SSH
+
+* Attaque par déni de service (DoS) : 
+  * Mettre en place un pare-feu pour reconnaitre et arrêter les attaques DoS
+  * Mettre en place un système de filtrages afin de reconnaitre les paquets de données anormaux 
+  * Un serveur secondaire afin de remplacer le primaire en cas de problème peut être envisager
+
+* Virus, malware, ransomware 
+  * Mettre un anti-virus 
+  * Désactiver les ports inutiles
+  * Empêcher le téléchargement sur la machine que l'utilisateur ne dispose pas de permissions administrateurs 
+  * Mettre régulièrement à jour la machine 
+
+* Facteur humain 
+  * Limiter le nombre de compte disposant des permissions administrateurs 
+  * Informer les utilisateurs des risques encouru à cause de mauvaise pratique 
+  * Faire de la prévention
+
+
+# Choix des contre-mesures et justification
+
+## Fail2Ban
+ 
+Fail2Ban est un service de sécurité qui cherche les tentatives répétées de connexions infructueuses et qui banni temporairement les IP ayant trop de tentatives ratées
+
+### Mise en place 
+
+1. Installer Fail2Ban : `apt install fail2ban`
+2. Démarrer le service et créer un démarrage automatique : 
+```bash
+systemctl start fail2ban 
+systemctl enable fail2ban
+```
+3. Vérifier le bon fonctionnement du service : `systemctl status fail2ban
 
 
 # Identification des risques résiduels
 
-# Choix des contre-mesures et justification
