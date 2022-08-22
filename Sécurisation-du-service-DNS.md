@@ -51,7 +51,7 @@
 * Réflexion
 * Fast Flux
 
-# Choix des contre-mesures
+# Choix des contre-mesures et justification
 ## DNSSEC
 Ce tuto se base sur [celui-ci](https://wiki.hutit.fr/capharnaum/bind-dnssec)
 ### Mise en place de rng-tools (optionnel) : 
