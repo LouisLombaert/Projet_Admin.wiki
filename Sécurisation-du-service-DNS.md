@@ -46,27 +46,10 @@
 # Choix des contre-mesures et justification
 ## DNSSEC
 Ce tuto se base sur [celui-ci](https://wiki.hutit.fr/capharnaum/bind-dnssec)
-### Mise en place de rng-tools (optionnel) : 
-
-L'outil n'est pas obligatoire mais il permet de gagner du temps lors de la génération des clés pour DNSSEC
-1. Installation 
-```bash
-apt-get install rng-tools
-```
-
-2. Ajouter ceci dans le fichier `/etc/default/rng-tools`
-```bash
-HRNGDEVICE=/dev/urandom
-RNGDOPTIONS="-W 80% -t 20"
-```
-
-3. Lancer le service
-```bash
-/etc/init.d/rng-tools start
-```
 
 ### Mise en place du DNSSEC
-NB : Remplacer la nom de zone m1-4.ephec-ti.be par le votre si vous modifier les configurations pour votre propre usage.
+
+DNSSEC permet de sécuriser les échanges DNS en utilisant des signatures numérique basé sur un système de clé privée-publique. Protégeant ainsi l'intégrité des données et permet de vérifier que la source des données soit correcte. 
 
 1. Génération de la clé KSK 
 ```bash
