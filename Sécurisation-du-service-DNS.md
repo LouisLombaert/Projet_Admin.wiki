@@ -86,14 +86,14 @@ ls -la /etc/bind/keys
 4. Importer les clés dans le fichier de zone
 Dans le fichier de la zone m1-4.ephec-ti.be (`cd /etc/bind/db.ephec-ti`), ajouté ceci en dessous du champ SOA
 ```bash
-$INCLUDE "/etc/bind/keys/m1-4.ephec-ti.be.zsk.key" ;
-$INCLUDE "/etc/bind/keys/m1-4.ephec-ti.be.ksk.key" ;
+$INCLUDE "/etc/bind/keys/Km1-4.ephec-ti.be.+008+15349.key" ;
+$INCLUDE "/etc/bind/keys/Km1-4.ephec-ti.be.+008+32361.key" ;
 ```
 
 5. Signer le fichier de zone
 Rendez-vous dans le dossier contenant les clés (`cd /etc/bind/keys`) et tapez ceci pour créer un nouveau fichier de zone signé
 ```bash
-dnssec-signzone -e20170320030000 -t -g -k m1-4.ephec-ti.be.ksk.key -o m1-4.ephec-ti.be ../db.ephec-ti m1-4.ephec-ti.be.zsk.key
+dnssec-signzone -e20170320030000 -t -g -k Km1-4.ephec-ti.be.+008+15349.key -o m1-4.ephec-ti.be ../db.ephec-ti Km1-4.ephec-ti.be.+008+32361.key
 ```
 
 6. Modification du fichier de zone et dernière vérification
