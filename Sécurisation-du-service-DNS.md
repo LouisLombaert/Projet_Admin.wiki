@@ -6,15 +6,15 @@
 
 * DNS ID Spoofing : 
    
-    Cette attaque consiste à être à sniffer les échanges réseaux de la cible afin de récupérer l'ID d'une requête DNS. Une fois cet ID obtenu, l'attaquant va pouvoir envoyer une réponse falsifié de la requête à la cible afin de le rediriger vers le site du pirate. Les objectifs de ce type d'attaque sont les mêmes que ceux du DNS poisoning. 
+    Cette attaque consiste à être à sniffer les échanges réseaux de la cible afin de récupérer l'ID d'une requête DNS. Une fois cet ID obtenu, l'attaquant va pouvoir envoyer une réponse falsifiée de la requête à la cible afin de le rediriger vers le site du pirate. Les objectifs de ce type d'attaque sont les mêmes que ceux du DNS poisoning. 
 
 * Déni de service ou DoS : 
  
-    Cette attaque consiste à envoyer une nombre conséquent de requête à un serveur DNS afin de le saturer. L'objectif étant de bloquer totalement l'accès au serveur DNS ou dans le meilleur des cas, rendre son trafic extrêmement lent. 
+    Cette attaque consiste à envoyer un nombre conséquent de requête à un serveur DNS afin de le saturer. L'objectif étant de bloquer totalement l'accès au serveur DNS ou dans le meilleur des cas, rendre son trafic extrêmement lent. 
 
 * Domaine fantôme : 
     
-     Cette attaque consiste à demander aux résolveurs DNS de résoudre précisément des domaines fantômes irrésolvables. L'objectif est saturer l'utilisation des ressources du résolveur afin causer des défaillances et de réduire les performances du services DNS. 
+     Cette attaque consiste à demander aux résolveurs DNS de résoudre précisément des domaines fantômes irrésolvables. L'objectif est de saturer l'utilisation des ressources du résolveur afin de causer des défaillances et de réduire les performances du service DNS. 
 
 
 
@@ -25,7 +25,7 @@
    1. Mettre régulièrement le programme à jour
    2. Réduire le temps TTL des requêtes DNS mis en cache
    3. Supprimer régulièrement les caches DNS des machines locales et des systèmes réseau
-   4. Mettre en place DNSSEC afin de signer les zones des noms de domaine
+   4. Mettre en place DNSSEC afin de signer les zones des noms de domaines
 
 * DNS ID Spoofing : 
 
@@ -34,7 +34,7 @@
 * Déni de service ou DoS : 
 
    1. Mettre en place des serveurs secondaires offrant le même service pour supporter/remplacer le serveur primaire en cas de problèmes
-   2. Mettre en place un serveur tampon pour filtrer et nettoyer le trafic pour éviter que les menaces atteignes le serveur primaire
+   2. Mettre en place un serveur tampon pour filtrer et nettoyer le trafic pour éviter que les menaces atteignent le serveur primaire
    3. Mise en place d'un pare-feu pour reconnaître et arrêter les attaques DoS
    4. Autoriser l'accès au DNS uniquement aux les ordinateurs locaux 
   
@@ -49,7 +49,7 @@ Ce tuto se base sur [celui-ci](https://wiki.hutit.fr/capharnaum/bind-dnssec)
 
 ### Mise en place du DNSSEC
 
-DNSSEC permet de sécuriser les échanges DNS en utilisant des signatures numérique basé sur un système de clé privée-publique. Protégeant ainsi l'intégrité des données et permet de vérifier que la source des données soit correcte. 
+DNSSEC permet de sécuriser les échanges DNS en utilisant des signatures numériques basées sur un système de clé privée-publique. Protégeant ainsi l'intégrité des données et permet de vérifier que la source des données soit correcte. 
 
 1. Génération de la clé KSK 
 ```bash
