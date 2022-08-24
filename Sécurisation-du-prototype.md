@@ -110,6 +110,24 @@ sudo ufw status verbose
  
 ## SSH
 
+* Télécharger l'exécutable puTTY [ici](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+* Lancer le logiciel pour arriver sur cette fenêtre : 
+
+![image](https://user-images.githubusercontent.com/71312671/186513524-5b138ea2-ad52-41e3-aa1e-681405a01d64.png)
+
+Dans l'espace `HostName (or IP address)`, taper votre nom de domaine et cocher la case SSH. Et cliquer sur `Open`.
+
+![image](https://user-images.githubusercontent.com/71312671/186513993-d0cb0956-ed58-468c-8e8d-2efc84d2c684.png)
+
+Une nouvelle fenêtre s'ouvre afin de vous connectez à votre utilisateur qui se trouve sur votre VPS. Une fois la connexion établie, confirmer la création des clés privée-publique. La connexion SSH est maintenant établie.
+
+* Pour vous connectez, rendez-vous dans votre terminal et tapez ceci : 
+```
+ssh <utilisateur>@<domaine>
+``` 
 
 # Identification des risques résiduels
 
+* Facteur humain (+ de prévention + de cours préparatoires SVP ALED)
+* Virus, malware et ransomware 
+* DoS
