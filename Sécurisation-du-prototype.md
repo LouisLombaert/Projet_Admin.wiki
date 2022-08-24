@@ -86,6 +86,8 @@ systemctl restart fail2ban
 sudo fail2ban-client status
 ```
 
+NB: La configuration n'a pas eu lieu sur le VPS car la résolution de source d'`apt` pour installer fail2ban ne fonctionne pas et ce, malgré plusieurs tentatives de corrections.
+
 ## UFW 
 
 UFW ou Uncomplicated Firewall est un pare feu facile d'utilisation qui est préinstaller sur Ubuntu. Celui-ci nous sera utile pour bloquer tout les ports inutilisé du VPS. 
