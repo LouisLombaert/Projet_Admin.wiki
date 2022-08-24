@@ -86,7 +86,7 @@ systemctl restart fail2ban
 sudo fail2ban-client status
 ```
 
-NB: La configuration n'a pas eu lieu sur le VPS car la résolution de source d'`apt` pour installer fail2ban ne fonctionne pas et ce, malgré plusieurs tentatives de corrections.
+NB: La configuration n'a pas eu lieu sur le VPS car la résolution de source d'`apt` pour installer fail2ban ne fonctionne pas et ce, malgré plusieurs tentatives de corrections. La configuration proposée dans ce wiki est donc théorique.
 
 ## UFW 
 
