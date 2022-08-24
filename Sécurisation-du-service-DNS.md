@@ -109,6 +109,10 @@ dig +short DNSKEY m1-4.ephec-ti.be
 * Réflexion
 * Fast Flux
 
+# Preuves fonctionnement sécurité : 
+![image](https://user-images.githubusercontent.com/71312671/186518666-8d7c6260-a22b-4aed-9382-443570e84be4.png)
+![image](https://user-images.githubusercontent.com/71312671/186518683-892ccd11-221b-4333-ad30-08cbf89fada3.png)
+
 
 # Sources 
 
