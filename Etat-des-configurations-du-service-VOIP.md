@@ -26,19 +26,22 @@ Ce fichier contient la configuration globale d'Asterisk
 
 ```
 [general]
-context=public         
-bindport=5060        
-srvlookup=yes          
-language=fr            
-allowguest=yes          
+context=public          ; Contexte par defaut d'un appel = si pas connu dans le service
+bindport=5872           ; Ecoute sur le port 5872 (port par d  faut de SIP = 5060)
+srvlookup=yes           ; Utilise le DNS pour les appels sortant
+language=fr             ; D  fini la langue
+allowguest=yes          ; Authorise les appels ext  rieru entrant
 
+transport=udp
+udpbindaddr=0.0.0.0     ; Ecoute sur toutes les interfaces pour des requ  te UDP
+tcpenable=no            ; Desactive le support TCP
 
-udpbindaddr=0.0.0.0     
-tcpenable=no            
+videosupport=no
 
-
-localnet=192.168.0.3    
-externip=192.168.0.3    
+localnet=192.168.0.3    ; Adresse IP dans le reseau local
+externip=51.75.202.243    ; Adresse IP publique
+tlsenable=no
+nat=yes   
 ```
 Paramètre | But 
 --------- | ---  
@@ -49,8 +52,11 @@ language  | Définis la langue utilisée
 allowguest | Autorise ou non les appels extérieur entrant
 udpbindaddr | Adresse IP de l'interface qui écoute les requêtes  UDP
 tcpenable | Active ou non le support TCP
+videosupprot | Active ou non le support vidéo
 localnet | Adresse IP du serveur dans le réseau local
 externip | Adresse IP du serveur en publique
+tlsenable | Active ou non TLS
+nat | Sigale la présence d'un NAT
 
 ##
 ### Fichier users.conf
@@ -72,43 +78,21 @@ AUTRES PARAMETRES
 
 ##
 ```
-[general]
-
-hasvoicemail=yes       
-hassip=yes             
-callwaiting=yes         
-callwaitingcallerid=yes
-transfer=yes
-canpark=yes
-cancallforward=yes
-callreturn=yes
-callgroup=1
-pickupgroup=1
+[conf_template](!)
+type=friend                        
+host=dynamic                       
+dtmfmode=rfc2833                   
+#disallow=all                     
+allow=all                          
 nat=yes
-
-
-[conf_template](!)    
-host=dynamic          
-nat=yes               
-dtmfmode=rfc2833      
-type=friend           
-
-          
-disallow=all           
-allow=ulaw             
-allow=alaw             
-allow=gsm             
-
-
-hassip=yes          
-hasiax=no             
-callwaiting = yes
-transfer=yes
+hassip=yes                        
+hasiax=no                          
+callwaiting = yes                  
+transfer=yes                       
 canpark=yes
-hasvoicemail=yes
-qualify=yes            
+hasvoicemail=yes                  
+qualify=yes
 threewaycalling=yes
-
 
 ; UTILISATEURS
 
@@ -118,46 +102,40 @@ threewaycalling=yes
 username=directeur      
 secret=@directeur@1234  
 context=direction       
-mailbox=100            
+mailbox=100             
 
 [101](conf_template)
-username=secretaire     
-secret=@secretaire@1234 
+username=secretaire
+secret=@secretaire@1234
 context=direction
-mailbox=101       
+mailbox=101
 
 
 ; commerciaux
 [200](conf_template)
-username=commercial1      
-secret=@commercial1@1234  
-context=commercial  
-mailbox=200    
+username=commercial1
+secret=@commercial1@1234
+context=commercial
+mailbox=200
 
 [201](conf_template)
-username=commercial2      
-secret=@commercial2@1234  
-context=commercial   
+username=commercial2
+secret=@commercial2@1234
+context=commercial
 mailbox=201
- 
 
-; comptabilité
-[300](conf_template)
-type=peer                   ; Sert à contacter le 1er compatble dispo => pas d'appel sortant
-username=comptabilitefixe    
-secret=@comptafixe@1234  
-context=compta
-mailbox=300
+
+; comptabilit
 
 [301](conf_template)
-username=comptabilite1     
-secret=@compta1@1234  
+username=comptabilite1
+secret=@compta1@1234
 context=compta
 mailbox=301
 
 [302](conf_template)
-username=comptabilite2     
-secret=@compta2@1234  
+username=comptabilite2
+secret=@compta2@1234
 context=compta
 mailbox=302
 
@@ -171,21 +149,17 @@ mailbox=400
 ```
 Paramètre | But 
 --------- | ---
-hasvoicemail | Active les boites voicemail
-hassip | Active le peer-to-peer de SIP
-callwaiting | Active ou non la mise en attente d'un appel
-callwaitingcallerid | Donne l'id de l'appelant à l'appelé si il y a eu une mise en attente
-transfer | Active ou non le transfert d'appel
-canpark | Active ou non la file d'attente des appels
-cancallforward | Active ou non la redirection des appels
-callgroup | Définis le groupe de l'appel
-pickupgroup | Définis le groupe pour répondre => si callgroup = pickupgroup -> on peut répondre à l'appel
-nat | Signal qu'il y a de la NAT dans le réseau
+type | Défini le type de l'appel (sortant/entrant/les 2)
 host | Défini l'adresse IP de l'appareil de l'utilisateur => dynamic si elle n'est pas fixe
 dtmfmode | Défini le formart DTMF
-type | Défini le type de l'appel (sortant/entrant/les 2)
 disallow | Désactive un codec
 allow | Active un codec
+nat | Signal qu'il y a de la NAT dans le réseau
+hassip | Active le peer-to-peer de SIP
+callwaiting | Active ou non la mise en attente d'un appel
+transfer | Active ou non le transfert d'appel
+canpark | Active ou non la file d'attente des appels
+hasvoicemail | Active les boites voicemail
 qualify | Permet de vérifier si un appareil est encore connecté
 username | nom d'utilisateur d'un utilisateur
 secret | Mot de passe pour se connecter à cet utilisateur
@@ -208,35 +182,34 @@ NUMERO DE LA BOITE => CODE PIN, USERNAME
 ##
 ```
 [general]
-maxmsg=100                    
-minmessage=2                 
-maxsilence=1                  
-maxlogins=3                  
-saycid=no                    
+maxmsg=100      
+maxsecs=0       
+minsecs=2       
+maxlogins=3     
+review=no
+saycid=no
 
-
-[voicemail_direction]         
-100 => 3461, directeur        
-101 => 6134, secretaire       
+[voicemail_direction]
+100 => ,directeur
+101 => ,secretaire
 
 [voicemail_comercial]
-200 => 6794, commercial1
-201 => 9476, commercial2
+200 => ,commercial1
+201 => ,commercial2
 
 [voicemail_compta]
-300 => 9999, comptabilitefixe         
-301 => 1973, comptabilite1
-302 => 3791, comptabilite2
+301 => ,comptabilite1
+302 => ,comptabilite2
 
 [voicemail_atelier]
-400 => 4613, atelier
+400 => ,atelier
 ```
 
 Paramètres | But
 ---------- | ---
 maxmsg | Nombre maximum de message que peut contenir une boite
-minmessage | Durée minimal du message pour être sauvegarder en seconde
-maxsilence | Temps de silence avant que le message soit considérer comme terminé en seconde
+maxsec | Durée maximal d'un message (si 0 -> temps illimité)
+minsecs |Temps minimal d'un message
 maxlogins | Nombre de tentatives de connexion avant blocage
 saycid | Ne dicte pas le numéro de l'appelant avant de jouer le message
 
@@ -256,82 +229,75 @@ exten => NUMERO APPELE, PRIORITE, ACTION, (TIMEOUT)
 ## 
 ```
 [general]
-static=yes
-writeprotect=no
-clearglobalvars=no
+language=fr
 
-; les voicemail sont accessible au numéro X9X 
-[direction]                                                             ; indique à quel contexte appartient le traitement
-exten => _1[0-8]X, 1, Dial(SIP/${EXTEN}, 30)                            ; si le numéro XXX est appelé, faire sonner chez le destinataire pendant 30 sec
-exten => _1[0-8]X, 2, Voicemail(${EXTEN}@voicemail_direction)           ; si le destinataire ne réponds pas, redirection vers le voicemail
+; les voicemail sont accessible au numero X9X
+
+[direction]
+exten => _1[0-8]X, 1, Dial(SIP/${EXTEN},30)
+exten => _1[0-8]X, 2, Voicemail(${EXTEN}@voicemail_direction,u)
 
 ; voicemail
-exten => 190, 1, Answer()                                               ; Astérisk réponds automatiquement
-exten => 190, 2, VoiceMailMain(${CALLERID(num)}@voicemail_direction)    ; Lis les messages du voicemail si l'utilisateur existe
+exten => 190, 1, Answer()
+exten => 190, 2, VoiceMailMain(${CALLERID(num)}@voicemail_direction)
 
 ; appel autres services
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)                     ; Redirige vers le traitement d'un autre contexte
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
+exten => _2[0-8]X, 1, Goto(commercial,${EXTEN},1)
+exten => _3[0-8]X, 1, Goto(compta,${EXTEN},1)
+exten => _4[0-8]X, 1, Goto(atelier,${EXTEN},1)
 
 
 
 [commercial]
-exten => _2[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _2[0-8]X, 2, Voicemail(${EXTEN}@voicemail_comercial)
+exten => _2[0-8]X, 1, Dial(SIP/${EXTEN},30)
+exten => _2[0-8]X, 2, Voicemail(${EXTEN}@voicemail_comercial,u)
 
 ; voicemail
 exten => 290, 1, Answer()
 exten => 290, 2, VoiceMailMain(${CALLERID(num)}@voicemail_comercial)
 
 ; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
+exten => _1[0-8]X, 1, Goto(direction,101,1)
+exten => _3[0-8]X, 1, Goto(compta,${EXTEN},1)
+exten => _4[0-8]X, 1, Goto(atelier,${EXTEN},1)
 
 
 
 [compta]
 ; 1er compta dispo
 exten => 300, 1, Dial(SIP/301&SIP/302, 30)
-exten => 300, 2, Voicemail(300@voicemail_compta)
+exten => 300, 2, Hangup
 
 ; un compta en particulier
-exten => _3[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _3[0-8]X, 2, VoiceMailMain(${CALLERID(num)}@voicemail_compta)
+exten => _3[0-8]X, 1, Dial(SIP/${EXTEN},30)
+exten => _3[0-8]X, 2, VoiceMail(${EXTEN}@voicemail_compta,u)
 
 ; voicemail
-; voicemail commun
-exten => 390, 1, Answer()
-exten => 390, 2, VoiceMailMain(300@voicemail_compta)
 
-;voicemail perso
-exten => 391, 1, Answer()
-exten => 391, 2, VoiceMailMain(${CALLERID(num)}@voicemail_compta)
+exten => 390, 1, Answer()
+exten => 390, 2, VoiceMailMain(${CALLERID(num)}@voicemail_compta)
 
 ; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
-exten => _4[0-8]X, 1, Goto(atelier, ${EXTEN}, 1)
-
-
+exten => _1[0-8]X, 1, Goto(direction,101,1)
+exten => _2[0-8]X, 1, Goto(commercial,${EXTEN},1)
+exten => _4[0-8]X, 1, Goto(atelier,${EXTEN},1)
 
 [atelier]
-exten => _4[0-8]X, 1, Dial(SIP/${EXTEN}, 30)
-exten => _4[0-8]X, 2, VoiceMailMain(${CALLERID(num)}@voicemail_atelier)
+exten => _4[0-8]X, 1, Dial(SIP/${EXTEN},30)
+exten => _4[0-8]X, 2, VoiceMail(${EXTEN}@voicemail_atelier,u)
 
 ; voicemail
 exten => 490, 1, Answer()
 exten => 490, 2, VoiceMailMain(${CALLERID(num)}@voicemail_atelier)
 
 ; appel autres services
-exten => _1[0-8]X, 1, Goto(direction, 101, 1)
-exten => _2[0-8]X, 1, Goto(commercial, ${EXTEN}, 1)
-exten => _3[0-8]X, 1, Goto(compta, ${EXTEN}, 1)
+exten => _1[0-8]X, 1, Goto(direction,101,1)
+exten => _2[0-8]X, 1, Goto(commercial,${EXTEN},1)
+exten => _3[0-8]X, 1, Goto(compta,${EXTEN},1)
 
 
 [public]
-extens => _[1-4]XX, 1, Goto(direction, 101, 1)
+extens => _[1-4]XX, 1, Goto(direction,101,1)
 ```
 # Lancement d'Asterisk
 
@@ -342,18 +308,30 @@ Rendez-vous [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/Documentati
 # Conteneur docker
 
 ### Construire l'image 
-Rendez-vous dans le dossier contenant le DockerFile ([ici](https://github.com/LouisLombaert/Projet_Admin/tree/main/Voip) de la répertoire GitHub) et tapez cette commande :
+Créer un dossier qui contiendra les fichier de configuration : 
+```bash
+mkdir voip
+```
+Metter les fichiers de configuration dans le dossier `voip`. Les fichiers de ce projet se trouvent [ici](https://github.com/LouisLombaert/Projet_Admin/tree/main/Voip). 
 
- `docker build -t VOIP_image`
+Quitter le dossier `voip` et taper cette commande : 
+ `docker build voip -t voip`
+
+L'image est maintenant créée. Vous pouvez la voir à l'aide de la commande : 
+```bash
+docker image ls
+```
 
 ### Construire le conteneur
 Une fois l'image construite tapez cette commande:
 
-`docker run -d -p 5060:5060/udp --name VOIP_conteneur VOIP_image` 
+`sudo docker run -d -p 5872:5872/udp -p 10000:10000/udp -p 10001:10001/udp -p 10002:10002/udp -p 10003:10003/udp -p 10004:10004/udp -p 10005:10005/udp -p 10006:10006/udp -p 10007:10007/udp -p 10008:10008/udp -p 10009:10009/udp -p 10010:10010/udp -p 10011:10011/udp -p 10012:10012/udp -p 10013:10013/udp -p 10014:10014/udp -p 10015:10015/udp -p 10016:10016/udp -p 10017:10017/udp -p 10018:10018/udp -p 10019:10019/udp -p 10020:10020/udp voip` 
 
 ### Lancer le conteneur
-`docker start VOIP_image`
+`docker start voip`
 
+### Accéder au conteneur 
+```
 # Sources
 https://www.voip-info.org/asterisk-config-extensionsconf/
 
