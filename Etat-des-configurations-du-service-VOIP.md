@@ -328,10 +328,15 @@ Une fois l'image construite tapez cette commande:
 `sudo docker run -d -p 5872:5872/udp -p 10000:10000/udp -p 10001:10001/udp -p 10002:10002/udp -p 10003:10003/udp -p 10004:10004/udp -p 10005:10005/udp -p 10006:10006/udp -p 10007:10007/udp -p 10008:10008/udp -p 10009:10009/udp -p 10010:10010/udp -p 10011:10011/udp -p 10012:10012/udp -p 10013:10013/udp -p 10014:10014/udp -p 10015:10015/udp -p 10016:10016/udp -p 10017:10017/udp -p 10018:10018/udp -p 10019:10019/udp -p 10020:10020/udp voip` 
 
 ### Lancer le conteneur
-`docker start voip`
+```
+docker start voip
+``` 
 
 ### Accéder au conteneur 
 ```
+docker exec -ti voip /bin/bash
+```
+
 # Sources
 https://www.voip-info.org/asterisk-config-extensionsconf/
 
