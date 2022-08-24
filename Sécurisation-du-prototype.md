@@ -139,7 +139,7 @@ ssh <utilisateur>@<domaine>
 
 ![image](https://user-images.githubusercontent.com/71312671/186519301-a04b3ac7-69ae-4335-a272-cf3ec5f54116.png)
  
-* fail2ban 
-Cf: la note de bas de page (ici)[https://github.com/LouisLombaert/Projet_Admin/wiki/S%C3%A9curisation-du-prototype#fail2ban]
+* Fail2Ban 
+Cf: la note de bas de page [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/S%C3%A9curisation-du-prototype#fail2ban)
 
 * UFW 
