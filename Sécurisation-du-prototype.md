@@ -70,7 +70,12 @@ systemctl status fail2ban
 ``` 
 4. Ajouter la configuration suivante dans `/etc/fail2ban/jail.d/custom.conf` : 
 ```
-A VENIR
+[sshd]
+enabled   = true
+maxretry  = 3
+findtime  = 1d
+bantime   = 4w
+ignoreip  = 127.0.0.1/8 11.22.33.44
 ```
 5. Redémarrer le service : 
 ```
