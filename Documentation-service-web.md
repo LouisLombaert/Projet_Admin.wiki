@@ -12,7 +12,7 @@ Chacun de nos sites (www et b2b) à une page d'accueil index[.html](http://www.h
 
 Ce fichier est très similaire à [www.m1-4.ephec-ti.conf](http://www.m1-4.ephec-ti.conf/). Les seuls changements sont qu’il faut changer le nom du serveur et son alias par b2b.m1-4.ephec-ti.be. Le dossier dans lequel se trouve la page html est /var/www/b2b.m1-4.ephec-ti.be/publichtml
 
-## Ajouter un sites web sur le serveur
+# Ajouter un sites web sur le serveur
 
 Avant d’éditer le serveur web, il faut rentrer dans le conteneur:
 
