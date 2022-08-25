@@ -90,7 +90,7 @@ NB: La configuration n'a pas eu lieu sur le VPS car la résolution de source d'`
 
 ## UFW 
 
-UFW ou Uncomplicated Firewall est un pare feu facile d'utilisation qui est préinstaller sur Ubuntu. Celui-ci nous sera utile pour bloquer tout les ports inutilisé du VPS. 
+UFW ou Uncomplicated Firewall est un pare-feu facile d'utilisation qui est préinstaller sur Ubuntu. Celui-ci nous sera utile pour bloquer tout les ports inutilisé du VPS. 
 
 ### Mise en place 
 
@@ -140,6 +140,7 @@ ssh <utilisateur>@<domaine>
 ![image](https://user-images.githubusercontent.com/71312671/186519301-a04b3ac7-69ae-4335-a272-cf3ec5f54116.png)
  
 * Fail2Ban 
-Cf: la note de bas de page [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/S%C3%A9curisation-du-prototype#fail2ban)
+
+Cf : la note de bas de page [ici](https://github.com/LouisLombaert/Projet_Admin/wiki/S%C3%A9curisation-du-prototype#fail2ban)
 
 * UFW 
