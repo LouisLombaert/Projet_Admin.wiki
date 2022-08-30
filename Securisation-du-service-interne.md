@@ -2,9 +2,9 @@
 Voici les différents risques de sécurité pour notre service interne:
 * Attaques par injections (injection sql) ->  dans le cas ou un service intranet disposerait d’une db, exécuter des commandes sql sur la bdd ( comme pour le service web externe), il y a donc corruption des données dans celle-ci.
 * DDOS: surcharge du trafic par l'envoi de trop nombreuses requêtes.
-* PHISHING: inciter l’internaute à communiquer des informations personnelles (mot de passe). Dans notre cas, les potentiels pirates peuvent redirigés les employés vers d’autres sites,  en remplaçant des liens par exemple
+* PHISHING: inciter l’internaute à communiquer des informations personnelles (mot de passe). Dans notre cas, les potentiels pirates peuvent redirigés les employés vers d’autres sites,  en remplaçant des liens par exemple.
 * Court-circuiter le dns interne, si le serveur n’a pas de fonction d’identification par rapport au clients.
-* Compromission des systèmes de sécurités
+* Compromission des systèmes de sécurités.
 * …
 
 # Contre-mesures
