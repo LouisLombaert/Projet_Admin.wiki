@@ -57,9 +57,11 @@ Installer iptables (par-feu).Normalement iptables est installé par défaut sur 
 * Autoriser le trafic http:
 
     sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
 * Autoriser le trafic https:
 
     sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+
 * Autoriser le trafic ssh:
 
     sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
