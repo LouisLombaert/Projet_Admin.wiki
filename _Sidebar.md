@@ -33,7 +33,7 @@
 * [Analyse service interne](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-des-services-du-r%C3%A9seau-interne)
 * [Etat des configurations du service interne](https://github.com/LouisLombaert/Projet_Admin/wiki/Etat-des-configurations-service-interne)
 * [Documentation du service B]
-* [Sécurisation du service B](https://github.com/LouisLombaert/Projet_Admin/wiki/Securisation-du-service-interne)
+* [Sécurisation du service interne](https://github.com/LouisLombaert/Projet_Admin/wiki/Securisation-du-service-interne)
 
 
 # Service Mail
