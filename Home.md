@@ -46,7 +46,7 @@ Sécurisation  | Arnaud (2*) |    (3*)     |        (2*)       |     (3*)    |  
 * [Analyse service Web](https://github.com/LouisLombaert/Projet_Admin/wiki/Analyse-des-services-du-r%C3%A9seau-interne)
 * [Etat des configurations du service B]
 * [Documentation du service B]
-* [Sécurisation du service B]
+* [Sécurisation du service B](https://github.com/LouisLombaert/Projet_Admin/wiki/Securisation-du-service-interne)
 
 
 ## Service Mail
