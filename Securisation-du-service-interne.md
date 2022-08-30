@@ -5,7 +5,7 @@ Voici les différents risques de sécurité pour notre service interne:
 * PHISHING: inciter l’internaute à communiquer des informations personnelles (mot de passe). Dans notre cas, les potentiels pirates peuvent redirigés les employés vers d’autres sites,  en remplaçant des liens par exemple
 * Court-circuiter le dns interne, si le serveur n’a pas de fonction d’identification par rapport au clients.
 * Compromission des systèmes de sécurités
-…
+* …
 
 # Contre-mesures
 * Installer https: Certificat ssl/tls afin d’utiliser le cryptage pour l’authentification.
