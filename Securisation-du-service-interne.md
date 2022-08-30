@@ -66,7 +66,7 @@ Autoriser le trafic ssh:
 
     sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-* Et refuser tout le trafic indésirable:
+Et refuser tout le trafic indésirable:
 
     sudo iptables -A INPUT -j DROP
 
